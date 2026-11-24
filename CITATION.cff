@@ -1,0 +1,61 @@
+# Citation metadata. Read by GitHub ("Cite this repository") and by Zenodo,
+# which uses it to fill in the archived record when a GitHub release is made.
+cff-version: 1.2.0
+message: >-
+  If you use this code, please cite the article below (preferred citation)
+  and, where appropriate, this software archive.
+type: software
+title: >-
+  drosophila-parkinsonism-subgroups: analysis code for "Behavioral screening
+  defines the molecular Parkinsonism-related subgroups in Drosophila"
+version: 1.0.0
+license: MIT
+repository-code: https://github.com/antortjim/drosophila-parkinsonism-subgroups
+keywords:
+  - Drosophila
+  - Parkinson's disease
+  - Parkinsonism
+  - sleep
+  - ethoscope
+  - genetic interactions
+  - non-negative matrix factorization
+  - Bayesian modelling
+authors:
+  - given-names: Antonio
+    family-names: Ortega
+    orcid: https://orcid.org/0000-0002-6617-341X
+  - given-names: Natalie
+    family-names: Kaempf
+    orcid: https://orcid.org/0000-0002-5466-3972
+  - given-names: Pieter
+    family-names: Robberechts
+    orcid: https://orcid.org/0000-0002-3734-0047
+preferred-citation:
+  type: article
+  title: Behavioral screening defines the molecular Parkinsonism-related subgroups in Drosophila
+  journal: Nature Communications
+  volume: 17
+  start: 3761
+  year: 2026
+  month: 3
+  doi: 10.1038/s41467-026-70303-8
+  url: https://www.nature.com/articles/s41467-026-70303-8
+  authors:
+    - {given-names: Natalie, family-names: Kaempf}
+    - {given-names: Jorge S., family-names: Valadas}
+    - {given-names: Pieter, family-names: Robberechts}
+    - {given-names: Nils, family-names: Schoovaerts}
+    - {given-names: Roman, family-names: Praschberger}
+    - {given-names: Antonio, family-names: Ortega}
+    - {given-names: Eliana, family-names: Nachman}
+    - {given-names: Lorenzo, family-names: Ghezzi}
+    - {given-names: Ayse, family-names: Kilic}
+    - {given-names: Dries, family-names: Chabot}
+    - {given-names: Uli, family-names: Pech}
+    - {given-names: Sabine, family-names: Kuenen}
+    - {given-names: Sven, family-names: Vilain}
+    - {given-names: El-Sayed, family-names: Baz}
+    - {given-names: Jeevanjot, family-names: Singh}
+    - {given-names: Jesse, family-names: Davis}
+    - {given-names: Sha, family-names: Liu}
+    - {given-names: Patrik, family-names: Verstreken}
