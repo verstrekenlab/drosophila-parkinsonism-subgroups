@@ -10,7 +10,8 @@ title: >-
   defines the molecular Parkinsonism-related subgroups in Drosophila"
 version: 1.0.0
 license: MIT
-repository-code: https://github.com/antortjim/drosophila-parkinsonism-subgroups
+doi: 10.5281/zenodo.24502038
+repository-code: https://github.com/verstrekenlab/drosophila-parkinsonism-subgroups
 keywords:
   - Drosophila
   - Parkinson's disease

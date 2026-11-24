@@ -1,5 +1,0 @@
-# Only the environment definitions are needed to build the images;
-# code and data are mounted into the containers at run time.
-*
-!environments/
-!Figure2_and_related_suppl/nmf_analysis/requirements.txt
