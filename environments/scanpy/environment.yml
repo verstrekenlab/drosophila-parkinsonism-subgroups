@@ -1,0 +1,33 @@
+# Conda environment for the Fly Cell Atlas / PD atlas gene-expression analysis
+# (Parkinsonism_gene_expression_flybrain_body/FigureS6.ipynb).
+#
+# The original kernel (named "scanpy_1.9.1", Python 3.10.9) was never exported.
+# Versions below were reconstructed from fingerprints in the notebook's saved outputs:
+#   - anndata 0.8.0: warning raised at anndata/_core/anndata.py:1235 (`df[key] = c`),
+#     a line that only matches the 0.8.0 release
+#   - pandas >= 2.1: "The default of observed=False is deprecated" FutureWarning
+#   - matplotlib >= 3.8: wording of the set_ticklabels() UserWarning
+#   - scanpy: scanpy 1.9.1 cannot be imported with pandas >= 2.0
+#     (pandas.api.types.is_categorical was removed), so the kernel must have run a
+#     later 1.9.x release; 1.9.6 is the last one of that series.
+# The fully resolved, exact package list is in conda-linux-64.lock.
+#   conda env create -f environments/scanpy/environment.yml
+#   conda activate pd-subgroups-scanpy
+name: pd-subgroups-scanpy
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10.9
+  - scanpy=1.9.6
+  - anndata=0.8.0
+  - pandas=2.1.4
+  - numpy=1.26.4
+  - scipy=1.11.4
+  - scikit-learn=1.3.2
+  - matplotlib-base=3.8.2
+  - seaborn=0.13.2   # scanpy 1.9.6 excludes seaborn 0.13.0
+  - h5py=3.10.0
+  - numba=0.58.1
+  - jupyterlab
+  - ipykernel
