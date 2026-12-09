@@ -13,8 +13,9 @@ library(sleepr)
 ## - Parameters
 start_day_experiment <- 1
 stop_day_experiment <- 5
-id_columns <- c("id", "genotype")
 time_window_length <- 10
+VERBOSE <- TRUE
+NCORES <- 20
 
 ## -- Ethoscope QC
 #' Visualize data segregated by ethoscope
@@ -41,9 +42,19 @@ ethoscope_QC <- function(dt, title, output_path){
     ggplot2::facet_grid(fly_no ~ .) +
     ggplot2::ggtitle(title)
 
-  ggplot2::ggsave(
-    filename = output_path,
-    plot = gg
+  # stat_ld_annotations() emits one harmless "aesthetics were dropped during
+  # statistical transformation" warning per facet with ggplot2 >= 3.5.
+  # Muffle only that warning; any other warning still surfaces.
+  withCallingHandlers(
+    ggplot2::ggsave(
+      filename = output_path,
+      plot = gg
+    ),
+    warning = function(w) {
+      if (grepl("aesthetics were dropped during statistical transformation", conditionMessage(w), fixed = TRUE)) {
+        invokeRestart("muffleWarning")
+      }
+    }
   )
 }
 
@@ -90,7 +101,10 @@ merge_behavr <- function(x, y, merge_meta=TRUE) {
     # merge the metadata
     meta_x <- x[, meta = T]
     meta_y <- y[, meta = T]
-    metadata <- data.table::as.data.table(dplyr::full_join(meta_x, meta_y))
+    metadata <- data.table::as.data.table(dplyr::full_join(
+      meta_x, meta_y,
+      by = intersect(colnames(meta_x), colnames(meta_y))
+    ))
 
     # set keys
     data.table::setkey(data, id)
@@ -158,8 +172,8 @@ analyse_mean_fraction_of_sleep_day_vs_night <- function(dt) {
 
   . <- asleep <- id <- phase <- NULL
 
-  sleep_fractions <- dt[, .(sleep_fraction = mean(asleep)), by = c("phase", id_columns)]
-  sleep_fractions <- data.table::dcast(sleep_fractions, as.formula(paste0(paste(id_columns, collapse = " + "), " ~ phase")), value.var = "sleep_fraction")
+  sleep_fractions <- dt[, .(sleep_fraction = mean(asleep)), by = c("phase", "id")]
+  sleep_fractions <- data.table::dcast(sleep_fractions, id ~ phase, value.var = "sleep_fraction")
 
   return(sleep_fractions)
 }
@@ -173,10 +187,10 @@ analyse_sleep_architecture <- function(dt_bouts, ...) {
           bout_duration = mean(duration) / 60, # to mins
           bout_count = .N
         ),
-        by = c(id_columns, "phase", "asleep", "day")
+        by = c("id", "phase", "asleep", "day")
       ],
       variables = c("bout_duration", "bout_count"),
-      grouping = c(id_columns, "phase", "asleep"),
+      grouping = c("id", "phase", "asleep"),
       ...
     )
   
@@ -207,12 +221,12 @@ analyse_latency <- function(dt_bouts, ...) {
   
   latency_to_longest_bout <- `:=` <- . <- day <- .SD <- phase <- latency <- asleep <- NULL
 
-  latency_analysis <- dt_bouts[, latency_descriptor(.SD), by = c("asleep", "phase", id_columns, "day")]
+  latency_analysis <- dt_bouts[, latency_descriptor(.SD), by = c("asleep", "phase", "id", "day")]
 
   latency_analysis <- average_over_days(
     latency_analysis,
     variables = c("latency", "latency_to_longest_bout"),
-    grouping = c("asleep", "phase", id_columns),
+    grouping = c("asleep", "phase", "id"),
     ...
   )
 
@@ -225,7 +239,7 @@ analyse_velocity <- function(dt, by_phase = FALSE, roi_width = 0.055, deltaT = b
 
   . <- sum_movement <- total_distance <- velocity <- .N <- `:=` <- NULL
 
-  grouping_vars <- id_columns
+  grouping_vars <- "id"
   if (by_phase) grouping_vars <- c(grouping_vars, "phase")
 
   delta <- function(x) {
@@ -247,8 +261,8 @@ analyse_velocity <- function(dt, by_phase = FALSE, roi_width = 0.055, deltaT = b
   ]
 
   out <- merge(
-    velocity_analysis, distance_analysis[, c(id_columns, "total_distance"), with = FALSE],
-    by = id_columns, all.x=TRUE, all.y=TRUE
+    velocity_analysis, distance_analysis[, c("id", "total_distance"), with = FALSE],
+    by = "id", all.x=TRUE, all.y=TRUE
   )
 
   return(out)
@@ -279,14 +293,14 @@ analyse_anticipation <- function(
     .(
       moving = sum(moving)
     ),
-    by = c(id_columns, "day", "anticipation_period")
+    by = c("id", "day", "anticipation_period")
   ]
   anticipation_analysis <- NULL
 
 
   dt_anticipation <- data.table::dcast(
     dt_anticipation,
-    as.formula(paste0(paste(c(id_columns, "day"), collapse = " + "), " ~ anticipation_period")),
+    id + day ~ anticipation_period,
     value.var = "moving"
   )
 
@@ -295,7 +309,7 @@ analyse_anticipation <- function(
   anticipation_analysis <- average_over_days(
     dt_anticipation,
     variables = c("morning_anticipation"),
-    grouping = id_columns,
+    grouping = "id",
     ...
   )
   anticipation_analysis[, morning_anticipation := 100 * morning_anticipation]
@@ -500,12 +514,12 @@ sum_movement_detector <- custom_annotation_wrapper(movement_detector_enclosed("s
 
 analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FALSE, weighted = FALSE) {
 
-  data_dir <- paste0(root, "/ID", batch_id)
-  output_dir <- file.path(data_dir, "output_cv3")
-  dir.create(output_dir, showWarnings = F)
-  # dir.create(paste(data_dir, "/output/arousal", sep = ""), showWarnings = F)
-  dir.create(file.path(output_dir, "quality_control"), showWarnings = F)
-  # dir.create(file.path(output_dir, "freq_velocity_table"), showWarnings = F)
+  status <- ID <- NULL
+
+  RESULT_DIR <- paste0(root, "/ID", batch_id)
+  output_dir <- file.path(root, "output_cv3")
+  dir.create(output_dir, showWarnings = FALSE)
+  dir.create(file.path(output_dir, "quality_control"), showWarnings = FALSE)
   
   # NOTE: Why keeping one hour before and one hour after the day limits?
   t_0 <- days(start_day_experiment)-3600
@@ -514,10 +528,9 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
   ### -- Load metadata
   
   # Read the metadata: a description of which flies to load and information about them (genotype, age, etc)
-  metadata <- data.table::fread(file.path(
-    data_dir,
-    paste("metadata_ID", batch_id, ".csv", sep = ""))
-  )
+  metadata <- data.table::fread(file.path("metadata", "metadata_combined_KO_with_ID0082-86.csv"))[
+    ID == paste0("ID", batch_id), 
+  ]
 
   # Make sure date is read as a character
   metadata$date <- as.character(metadata$date)
@@ -525,11 +538,16 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
   # Curate data
   metadata <- metadata[complete.cases(metadata), ]
   metadata <- metadata[status == "OK", ]
-  if (testing) metadata <- metadata[1:3, ]
+
+  message(paste0(nrow(metadata), " flies selected for ID", batch_id))
+  if (testing) {
+    print("TESTING: Only first 3 flies will be selected")
+    metadata <- metadata[1:3, ]
+  }
 
   # Link ethoscope metadata to specific sqlite (dbfiles) in the ethoscope_database
   # This function finds which sqlite file contains the data of each fly in the metadata
-  metadata <- scopr::link_ethoscope_metadata(metadata, result_dir = file.path(data_dir, "raw_data"))
+  metadata <- scopr::link_ethoscope_metadata(metadata, result_dir = RESULT_DIR)
 
   #### -- Load ethoscope data using the curated metadata
   # Decide whether each fly is asleep or not every 10 seconds
@@ -543,7 +561,8 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
     reference_hour = NA,
     curate = FALSE,
     cache = ethoscope_cache,
-    verbose = TRUE,
+    verbose = VERBOSE,
+    ncores = NCORES,
     velocity_correction_coef = 0.0042,
     min_time_immobile = 300,
     time_window_length = time_window_length
@@ -556,7 +575,8 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
     reference_hour = NA,
     curate = FALSE,
     cache = ethoscope_cache,
-    verbose = TRUE,
+    verbose = VERBOSE,
+    ncores = NCORES,
     time_window_length = time_window_length
   )
 
@@ -565,7 +585,7 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
 
   # Keep only from t_0 to t_last
   # TODO: Can this be moved to min_time and max_time in load_ethoscope?
-  dt_curated <- behavr::rejoin(dt[t %between% c(t_0, t_last), ])
+  dt_curated <- dt[t %between% c(t_0, t_last), ]
 
   deltaT <- t_last - t_0
   stopifnot(max(dt_curated$t)-min(dt_curated$t) == deltaT)
@@ -588,7 +608,7 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
 
     dt_bouts <- dt_curated[, 
       sleepr::bout_analysis(var = asleep, data = .SD),
-      by = id_columns
+      by = "id"
     ]
     dt_bouts[, day := floor(t / behavr::days(1))]
     dt_bouts[, phase := factor(ifelse(t %% behavr::hours(24) < behavr::hours(12), "L", "D"), levels = c("L", "D"))]
@@ -643,13 +663,16 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
 
   #### -- Anticipation analysis
   anticipation_analysis <- analyse_anticipation(dt_curated[day >= start_day_experiment], weighted = weighted)
-  anticipation_analysis <- anticipation_analysis[, c(id_columns, "morning_anticipation"), with = FALSE]
+  anticipation_analysis <- anticipation_analysis[, c("id", "morning_anticipation"), with = FALSE]
  
   ### -- Put it all together
   output_dt <- list(sleep_fractions, sleep_latency, sleep_architecture, anticipation_analysis, velocity_analysis)
   output_dt <- Reduce(function(x, y) {
-    merge(x, y, by = id_columns, all.x = TRUE, all.y = FALSE)
+    merge(x, y, by = "id", all.x = TRUE, all.y = FALSE)
   }, output_dt)
+
+  # Bring back the genotype from the metadata
+  output_dt <- merge(behavr::meta(dt)[, .(id, genotype)], output_dt, by = "id", all.x = FALSE, all.y = TRUE)
 
   ### -- Export
   export_table(output_dt, "sleep_fraction_night", batch_id, "A2", output_dir = output_dir)

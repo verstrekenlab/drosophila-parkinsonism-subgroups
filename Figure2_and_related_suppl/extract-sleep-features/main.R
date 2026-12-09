@@ -11,7 +11,7 @@ paths <- read.table("paths.txt", header = TRUE, sep = ",")
 ROOT <- as.character(paths$root)
 ethoscope_cache <- as.character(paths$cache)
 
-BATCHES <- gsub(x = list.files(ROOT, pattern="ID"), pattern ="ID", replacement = "")[1]
+BATCHES <- gsub(x = list.files(ROOT, pattern="ID"), pattern ="ID", replacement = "")
 N_JOBS <- 1
 
 out <- parallel::mclapply(
