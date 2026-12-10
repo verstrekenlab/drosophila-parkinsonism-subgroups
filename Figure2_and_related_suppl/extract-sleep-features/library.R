@@ -551,21 +551,14 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
   # Keep a copy of the curated metadata to report which flies were not found.
   metadata[, metadata_row := .I]
   curated_metadata <- data.table::copy(metadata)
-  metadata <- tryCatch(
-    scopr::link_ethoscope_metadata(metadata, result_dir = RESULT_DIR),
-    error = function(e) {
-      # scopr fails when not a single fly of the batch can be linked to a database
-      message(sprintf("ID%s: no fly could be linked to an ethoscope database (%s)", batch_id, conditionMessage(e)))
-      NULL
-    }
-  )
-  linked_rows <- if (is.null(metadata)) integer(0) else metadata$metadata_row
+  metadata <- scopr::link_ethoscope_metadata(metadata, result_dir = RESULT_DIR)
+  linked_rows <- metadata$metadata_row
   missing_flies <- curated_metadata[!metadata_row %in% linked_rows, ]
   missing_flies[, metadata_row := NULL]
   if (nrow(missing_flies) > 0) {
     message(sprintf("ID%s: %d flies not found in the ethoscope database", batch_id, nrow(missing_flies)))
   }
-  if (is.null(metadata) || nrow(metadata) == 0) {
+  if (nrow(metadata) == 0) {
     return(list(features = NULL, missing = missing_flies))
   }
   metadata[, metadata_row := NULL]
