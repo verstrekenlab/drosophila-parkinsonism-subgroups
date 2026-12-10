@@ -514,7 +514,7 @@ sum_movement_detector <- custom_annotation_wrapper(movement_detector_enclosed("s
 
 analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FALSE, weighted = FALSE) {
 
-  status <- ID <- NULL
+  status <- ID <- metadata_row <- .I <- NULL
 
   RESULT_DIR <- paste0(root, "/ID", batch_id)
   output_dir <- file.path(root, "output_cv3")
@@ -547,7 +547,28 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
 
   # Link ethoscope metadata to specific sqlite (dbfiles) in the ethoscope_database
   # This function finds which sqlite file contains the data of each fly in the metadata
-  metadata <- scopr::link_ethoscope_metadata(metadata, result_dir = RESULT_DIR)
+  # Flies whose ethoscope database cannot be found are dropped by scopr (with a warning).
+  # Keep a copy of the curated metadata to report which flies were not found.
+  metadata[, metadata_row := .I]
+  curated_metadata <- data.table::copy(metadata)
+  metadata <- tryCatch(
+    scopr::link_ethoscope_metadata(metadata, result_dir = RESULT_DIR),
+    error = function(e) {
+      # scopr fails when not a single fly of the batch can be linked to a database
+      message(sprintf("ID%s: no fly could be linked to an ethoscope database (%s)", batch_id, conditionMessage(e)))
+      NULL
+    }
+  )
+  linked_rows <- if (is.null(metadata)) integer(0) else metadata$metadata_row
+  missing_flies <- curated_metadata[!metadata_row %in% linked_rows, ]
+  missing_flies[, metadata_row := NULL]
+  if (nrow(missing_flies) > 0) {
+    message(sprintf("ID%s: %d flies not found in the ethoscope database", batch_id, nrow(missing_flies)))
+  }
+  if (is.null(metadata) || nrow(metadata) == 0) {
+    return(list(features = NULL, missing = missing_flies))
+  }
+  metadata[, metadata_row := NULL]
 
   #### -- Load ethoscope data using the curated metadata
   # Decide whether each fly is asleep or not every 10 seconds
@@ -684,6 +705,6 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
   export_table(output_dt, "total_distance", batch_id, "B4", output_dir = output_dir)
   data.table::fwrite(x = output_dt, file = file.path(output_dir, paste("ID", batch_id, ".csv", sep = "")))
 
-  return(output_dt)
+  return(list(features = output_dt, missing = missing_flies))
 }
 
