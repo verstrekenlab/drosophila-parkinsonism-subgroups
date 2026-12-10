@@ -1,6 +1,6 @@
 # drosophila-parkinsonism-subgroups
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24502038.svg)](https://doi.org/10.5281/zenodo.24502038)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18032709.svg)](https://doi.org/10.5281/zenodo.18032709)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Analysis code for:
