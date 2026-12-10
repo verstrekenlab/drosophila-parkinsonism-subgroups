@@ -73,5 +73,5 @@ The code in this repository is released under the [MIT License](LICENSE).
 ## How to cite
 
 If you use this code, please cite the article above. The code is archived on
-Zenodo: https://doi.org/10.5281/zenodo.24502038. Citation metadata is provided in
+Zenodo: https://doi.org/10.5281/zenodo.18032709. Citation metadata is provided in
 [`CITATION.cff`](CITATION.cff) (GitHub: *"Cite this repository"*).
