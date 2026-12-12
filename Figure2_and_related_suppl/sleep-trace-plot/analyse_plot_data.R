@@ -157,7 +157,8 @@ main <- function() {
 
   dt_bin <- do.call(rbind, dt_bins)
   setDT(dt_bin)
-  data.table::fwrite(x = dt_bin, file = "plot_data.csv")
+  dir.create("output", showWarnings = FALSE)
+  data.table::fwrite(x = dt_bin, file = "output/plot_data.csv")
 
   dt_summ <- dt_bin[,
     .(
@@ -175,7 +176,7 @@ main <- function() {
     ),
     by = .(metadata_file, genotype, zt = t %% behavr::days(1))
   ]
-  data.table::fwrite(x = dt_summ, file = "plot_data_summ.csv")
+  data.table::fwrite(x = dt_summ, file = "output/plot_data_summ.csv")
 }
 
 main()

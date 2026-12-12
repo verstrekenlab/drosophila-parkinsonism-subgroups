@@ -11,7 +11,12 @@ Rscript main.R
 ```
 
 ## What is produced
-The file `2026_kaempf_sleep_features.csv` contains for every fly (one fly per row) all the relevant sleep features (one feature per column)
+
+Inputs: `metadata/metadata_combined_KO_with_ID0082-86.csv` (which flies to load) and `paths.txt` (where the ethoscope databases and the cache live).
+
+`output/2026_kaempf_missing_flies.csv` lists the metadata of flies (status OK) whose ethoscope database could not be found; they are left out of the features table.
+
+The file `output/2026_kaempf_sleep_features.csv` contains for every fly (one fly per row) all the relevant sleep features (one feature per column)
 
 Details of the columns:
 id,genotype,sleep_fraction_day,sleep_fraction_night,latency_to_longest_bout_night,mean_bout_length_night,n_bouts_night,morning_anticipation,velocity_if_awake,total_distance

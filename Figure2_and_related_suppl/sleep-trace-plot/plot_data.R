@@ -32,7 +32,7 @@ GENOTYPE_LABELS <- c(
   ";;pdf[KO]"     = expression(pdf^{KO})
 )
 
-dt_bin <- data.table::fread("plot_data_summ.csv")
+dt_bin <- data.table::fread("output/plot_data_summ.csv")
 dt_bin[zt < behavr::hours(6), zt := zt + behavr::hours(24)]
 
 ggs <- lapply(unique(dt_bin$metadata_file), function(m_f) {
@@ -92,6 +92,6 @@ ggs <- lapply(unique(dt_bin$metadata_file), function(m_f) {
 gg <- ggs[[1]] / ggs[[2]] / ggs[[3]]
 
 suppressWarnings({
-  ggsave(plot = gg, filename = "plot.svg", width = 100, height = 150, unit = "mm")
-  ggsave(plot = gg, filename = "plot.png", width = 100, height = 150, unit = "mm")
+  ggsave(plot = gg, filename = "output/plot.svg", width = 100, height = 150, unit = "mm")
+  ggsave(plot = gg, filename = "output/plot.png", width = 100, height = 150, unit = "mm")
 })

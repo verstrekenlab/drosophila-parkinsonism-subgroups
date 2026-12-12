@@ -41,9 +41,10 @@ if (any(failed)) {
 }
 
 sleep_features <- data.table::rbindlist(lapply(out, `[[`, "features"))
-data.table::fwrite(file = "2026_kaempf_sleep_features.csv", x = sleep_features)
+dir.create("output", showWarnings = FALSE)
+data.table::fwrite(file = "output/2026_kaempf_sleep_features.csv", x = sleep_features)
 
 # Metadata of the flies (status OK) whose ethoscope database could not be found
 missing_flies <- data.table::rbindlist(lapply(out, `[[`, "missing"), fill = TRUE)
-data.table::fwrite(file = "2026_kaempf_missing_flies.csv", x = missing_flies)
-message(sprintf("%d flies not found in the ethoscope database, see 2026_kaempf_missing_flies.csv", nrow(missing_flies)))
+data.table::fwrite(file = "output/2026_kaempf_missing_flies.csv", x = missing_flies)
+message(sprintf("%d flies not found in the ethoscope database, see output/2026_kaempf_missing_flies.csv", nrow(missing_flies)))
