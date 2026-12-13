@@ -132,7 +132,7 @@ main <- function() {
   })
   metadata <- do.call(rbind, metadatas)
   metadata <- metadata[,
-    result_dir := file.path(ROOT, ID, "raw_data"),
+    result_dir := file.path(ROOT, ID),
     by = .(ID)
   ]
   data.table::fwrite(x = metadata, file = "metadata/all_metadata.csv")
