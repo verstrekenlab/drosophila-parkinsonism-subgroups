@@ -561,7 +561,9 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
   if (nrow(metadata) == 0) {
     return(list(features = NULL, missing = missing_flies))
   }
+  metadata <- curated_metadata[metadata_row %in% linked_rows, ]
   metadata[, metadata_row := NULL]
+  
 
   #### -- Load ethoscope data using the curated metadata
   # Decide whether each fly is asleep or not every 10 seconds
@@ -698,6 +700,6 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
   export_table(output_dt, "total_distance", batch_id, "B4", output_dir = output_dir)
   data.table::fwrite(x = output_dt, file = file.path(output_dir, paste("ID", batch_id, ".csv", sep = "")))
 
-  return(list(features = output_dt, missing = missing_flies))
+  return(list(features = output_dt, metadata = metadata, missing = missing_flies))
 }
 
