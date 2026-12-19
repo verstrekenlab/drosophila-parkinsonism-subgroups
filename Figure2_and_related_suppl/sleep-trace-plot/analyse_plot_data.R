@@ -11,8 +11,9 @@ if(!file.exists("paths.txt")) {
   path_to_root,path_to_cache")
 }
 paths <- read.table("paths.txt", header = TRUE, sep = ",")
-ROOT <- as.character(paths$root)
-ethoscope_cache <- as.character(paths$cache)
+# The environment variables (set by the top-level Makefile) take precedence over paths.txt
+ROOT <- Sys.getenv("PD_ETHOSCOPE_ROOT", as.character(paths$root))
+ethoscope_cache <- Sys.getenv("PD_ETHOSCOPE_CACHE", as.character(paths$cache))
 x_bin_length_mins <- 30
 
 columns <- c(
@@ -131,6 +132,10 @@ main <- function() {
     return(metadata)
   })
   metadata <- do.call(rbind, metadatas)
+  # Optionally restrict to some batches, e.g. PD_BATCHES="0082 0084"
+  if (Sys.getenv("PD_BATCHES") != "") {
+    metadata <- metadata[ID %in% paste0("ID", strsplit(Sys.getenv("PD_BATCHES"), "[ ,]+")[[1]]), ]
+  }
   metadata <- metadata[,
     result_dir := file.path(ROOT, ID),
     by = .(ID)

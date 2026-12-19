@@ -8,10 +8,13 @@ if(!file.exists("paths.txt")) {
 }
 
 paths <- read.table("paths.txt", header = TRUE, sep = ",")
-ROOT <- as.character(paths$root)
-ethoscope_cache <- as.character(paths$cache)
+# The environment variables (set by the top-level Makefile) take precedence over paths.txt
+ROOT <- Sys.getenv("PD_ETHOSCOPE_ROOT", as.character(paths$root))
+ethoscope_cache <- Sys.getenv("PD_ETHOSCOPE_CACHE", as.character(paths$cache))
 
 BATCHES <- gsub(x = list.files(ROOT, pattern="ID"), pattern ="ID", replacement = "")
+# Optionally restrict to some batches, e.g. PD_BATCHES="0082 0084"
+if (Sys.getenv("PD_BATCHES") != "") BATCHES <- intersect(BATCHES, strsplit(Sys.getenv("PD_BATCHES"), "[ ,]+")[[1]])
 N_JOBS <- 1
 
 out <- parallel::mclapply(

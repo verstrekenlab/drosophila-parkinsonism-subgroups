@@ -9,7 +9,7 @@ library(ggetho)
 library(ggprism)
 library(colorspace)
 
-theme_plot <- ggprism::theme_prism() + theme(text = element_text(size = 12, unit(12, "pt")))
+theme_plot <- ggprism::theme_prism() + theme(text = element_text(size = 12))  # (a 2nd positional unit(12, "pt") was read as `family`; ggplot2 >= 4 rejects it)
 ggplot2::theme_set(theme_plot)
 
 
@@ -31,6 +31,10 @@ GENOTYPE_LABELS <- c(
   "iPla KO"       = expression(iPLA2-VIA^{KO-WS}),
   ";;pdf[KO]"     = expression(pdf^{KO})
 )
+
+# Output folder: $PD_FIGURES/Figure2 (set by the top-level Makefile), else output/
+fig_dir <- if (Sys.getenv("PD_FIGURES") != "") file.path(Sys.getenv("PD_FIGURES"), "Figure2") else "output"
+dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 
 dt_bin <- data.table::fread("output/plot_data_summ.csv")
 dt_bin[zt < behavr::hours(6), zt := zt + behavr::hours(24)]
@@ -92,6 +96,6 @@ ggs <- lapply(unique(dt_bin$metadata_file), function(m_f) {
 gg <- ggs[[1]] / ggs[[2]] / ggs[[3]]
 
 suppressWarnings({
-  ggsave(plot = gg, filename = "output/plot.svg", width = 100, height = 150, unit = "mm")
-  ggsave(plot = gg, filename = "output/plot.png", width = 100, height = 150, unit = "mm")
+  ggsave(plot = gg, filename = file.path(fig_dir, "Fig2b_f_g_sleep_traces.svg"), width = 100, height = 150, unit = "mm")
+  ggsave(plot = gg, filename = file.path(fig_dir, "Fig2b_f_g_sleep_traces.png"), width = 100, height = 150, unit = "mm")
 })

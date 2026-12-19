@@ -517,8 +517,9 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
   status <- ID <- metadata_row <- .I <- NULL
 
   RESULT_DIR <- paste0(root, "/ID", batch_id)
-  output_dir <- file.path(root, "output_cv3")
-  dir.create(output_dir, showWarnings = FALSE)
+  # Per-batch tables and QC plots (never written next to the raw data)
+  output_dir <- Sys.getenv("PD_BATCH_OUTPUT_DIR", file.path("output", "per_batch"))
+  dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
   dir.create(file.path(output_dir, "quality_control"), showWarnings = FALSE)
   
   # NOTE: Why keeping one hour before and one hour after the day limits?

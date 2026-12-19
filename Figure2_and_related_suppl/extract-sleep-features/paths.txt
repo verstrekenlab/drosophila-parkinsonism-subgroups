@@ -1,2 +1,2 @@
 root,cache
-/media/vibflysleep/Elements/Natalie_data/ethoscope_results/,/media/vibflysleep/Elements/Natalie_data/cache
+../../data/raw/ethoscope_results,../../data/cache
