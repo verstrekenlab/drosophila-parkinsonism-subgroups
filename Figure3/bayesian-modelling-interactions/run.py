@@ -1,4 +1,5 @@
 import datetime
+import os
 import os.path
 import pandas as pd
 import yaml
@@ -15,8 +16,14 @@ def today():
     return datetime.datetime.now().strftime("%Y-%m-%d")
 
 
-all_data=pd.read_csv("raw/20250828_Raw_data.csv")
-gene_pairs_df=pd.read_csv("raw/240627_list_gene_pairs.csv")
+# Raw ERG tables: $PD_DATA_RAW/erg (set by the top-level Makefile), default ../../data/raw/erg
+RAW=os.path.join(os.environ.get("PD_DATA_RAW", "../../data/raw"), "erg")
+# Name of the run (folder models/<run>_models); the paper used 2025-09-17
+RUN=os.environ.get("PD_BAYES_RUN", today())
+os.makedirs("processed", exist_ok=True)
+
+all_data=pd.read_csv(os.path.join(RAW, "20250828_Raw_data.csv"))
+gene_pairs_df=pd.read_csv(os.path.join(RAW, "240627_list_gene_pairs.csv"))
 values=gene_pairs_df.values
 all_data=all_data.loc[all_data["OUTLIER"]=="NO"]
 all_data["Date_recording"]=[reformat_timestamp(t) for t in all_data["Date_recording"]]
@@ -53,7 +60,8 @@ def main():
         means=data.groupby("Genotype").agg({metric: "mean"}).reset_index()
         single_mutants=means.loc[~(means["Genotype"]==gi_genotype)]
         expected_dm=np.prod(single_mutants[metric].values)
-        out_folder=f"models/{today()}_models/"
+        out_folder=f"models/{RUN}_models/"
+    os.makedirs(out_folder, exist_ok=True)
 
 
     for pair_id, genes in tqdm(gene_pairs.items()):

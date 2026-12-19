@@ -1,1 +1,6 @@
 *
+!.gitignore
+!2025-09-17_output.csv
+!2025-09-17_genetic_interactions_dist_95hdi.csv
+!genetic_interactions_database.csv
+!gene_pairs.yaml

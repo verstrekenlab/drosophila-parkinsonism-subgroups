@@ -55,6 +55,9 @@ shuffle_groups <- function(genes, sizes, shuffle_sizes) {
 }
 
 main <- function() {
+  # Fix the random number generator so that the permutation p-values are reproducible
+  # (PD_SEED is set by the top-level Makefile; the paper reports p = 0.0124)
+  set.seed(as.integer(Sys.getenv("PD_SEED", "2024")))
   groups <- jsonlite::read_json(path = "database.json")
   target <- compute_jaccard_matrix(groups$sleep, groups$gi)
   
