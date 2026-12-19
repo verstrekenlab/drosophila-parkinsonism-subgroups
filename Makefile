@@ -118,7 +118,7 @@ traces-data:
 	cd $(F2)/sleep-trace-plot && $(RUN) $(ENV_R) Rscript analyse_plot_data.R
 
 # NMF sleep vectors: one per fly from the ethoscope databases, packed into
-# nmf_analysis/data/ToSleepVector_aggregated.csv.gz (used by `make fig2`). NMF_JOBS parallel jobs.
+# nmf_analysis/data/ToSleepVector_aggregated.csv.xz (used by `make fig2`). NMF_JOBS parallel jobs.
 NMF_JOBS ?= 16
 nmf:
 	cd $(NMF) && PYTHONPATH=src $(RUN) $(ENV_NMF) python scripts/make_meta.py

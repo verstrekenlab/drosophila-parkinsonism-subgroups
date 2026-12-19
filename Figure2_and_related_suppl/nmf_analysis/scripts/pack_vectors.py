@@ -1,12 +1,14 @@
 """Pack the per-fly vectors written by generate_vector.py into one table.
 
 data/transformed/<experiment>/<machine>/<region>/<behavior>.csv  (one file per fly)
-  -> data/<behavior>.csv.gz  (one column per fly, named <experiment>/<machine>/<region>)
+  -> data/<behavior>.csv.xz  (one column per fly, named <experiment>/<machine>/<region>;
+     xz -9e keeps the file ~3x smaller than gzip, losslessly)
 
 The packed table is shipped in the repository so that the NMF figures can be made
 without the ethoscope databases.
 """
 import argparse
+import lzma
 
 import pandas as pd
 
@@ -31,7 +33,8 @@ def main() -> None:
         else:
             missing.append(exp)
     packed = pd.DataFrame(columns)
-    packed.to_csv(packed_vectors_path(args.behavior), compression={"method": "gzip", "mtime": 0})
+    with lzma.open(packed_vectors_path(args.behavior), "wt", preset=9 | lzma.PRESET_EXTREME) as handle:
+        packed.to_csv(handle)
     missing = pd.DataFrame(missing)
     missing.to_csv(s.DATA_DIR / f"{args.behavior}_missing_flies.csv", index=False)
     print(f"{packed.shape[1]} flies packed into {packed_vectors_path(args.behavior)}; "

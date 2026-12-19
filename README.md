@@ -42,7 +42,7 @@ git), so after a tier-2 run `git status` / `git diff` show whether anything chan
 |---|---|---|
 | `make features` | per-fly sleep features `extract-sleep-features/output/2026_kaempf_sleep_features.csv` (main.R) | ~6.5 h, 8.7 GB RAM for all batches; 4 min 49 s, 1.9 GB for one batch (`BATCHES=0082`) |
 | `make traces-data` | `sleep-trace-plot/output/plot_data_summ.csv` (input of Fig. 2b/f/g) | 4 min for one batch (`BATCHES=0082`); all batches run in parallel |
-| `make nmf` | per-fly NMF sleep vectors `nmf_analysis/data/ToSleepVector_aggregated.csv.gz` (input of Fig. 2c/d) | RUNTIME_NMF |
+| `make nmf` | per-fly NMF sleep vectors `nmf_analysis/data/ToSleepVector_aggregated.csv.xz` (input of Fig. 2c/d) | RUNTIME_NMF |
 | `make bayes` | `Figure3/bayesian-modelling-interactions/processed/<run>_output.csv` (input of the Fig. 3 plots), via one PyMC model per gene pair | RUNTIME_BAYES |
 | `make scrna` | Supplementary Fig. 11 (runs `FigureS6.ipynb` headless) | needs the two `.h5ad` atlases (not tested here) |
 
@@ -57,7 +57,7 @@ All outputs go to `figures/<Figure>/`. Panel letters follow the published articl
 | Panel | Command | Script | Input (shipped unless noted) | Output (`figures/…`) |
 |---|---|---|---|---|
 | Fig. 2b, 2f, 2g – sleep traces (pdf KO; iPLA2-VIA, Rab39; park, Pink1) | `make fig2` | `Figure2_and_related_suppl/sleep-trace-plot/plot_data.R` | `sleep-trace-plot/output/plot_data_summ.csv` (tier 2: `analyse_plot_data.R` from the databases + `sleep-trace-plot/metadata/*.csv`) | `Figure2/Fig2b_f_g_sleep_traces.{svg,png}` |
-| Fig. 2c – per-fly sleep vectors (smoothed) | `make fig2` | `nmf_analysis/scripts/train_models.py` | `nmf_analysis/data/ToSleepVector_aggregated.csv.gz`, `nmf_analysis/data/meta.csv` (tier 2: `generate_vector.py`) | `Figure2/Fig2c_ToSleepVector_aggregated_5c_heatmap.png` |
+| Fig. 2c – per-fly sleep vectors (smoothed) | `make fig2` | `nmf_analysis/scripts/train_models.py` | `nmf_analysis/data/ToSleepVector_aggregated.csv.xz`, `nmf_analysis/data/meta.csv` (tier 2: `generate_vector.py`) | `Figure2/Fig2c_ToSleepVector_aggregated_5c_heatmap.png` |
 | Fig. 2d – the 5 NMF components | `make fig2` | `nmf_analysis/scripts/train_models.py`, `apply_model.py` | as Fig. 2c | `Figure2/Fig2d_*_components*.png`; per-fly components in `nmf_analysis/results/ToSleepVector_aggregated_5c_all.csv`; per-genotype plots `Figure2/NMF_*.png` |
 | Fig. 2e – heatmap and hierarchical clustering | `make fig2` | `clustering/hierarchical_clustering_and_PCA.R` | `clustering/scale_sleep5.csv`, `clustering/summary_results_PDcollection_stats.csv` | `Figure2/Fig2e_heatmap_hierarchical_clustering.pdf`, `combined_*.xlsx` |
 | Suppl. Fig. 8a-c – PCA, scree plot, cos2 | `make fig2` | same | same | `Figure2/SuppFig8*.pdf` |
@@ -130,7 +130,7 @@ the environment variables `PD_DATA_RAW`, `PD_ETHOSCOPE_ROOT`, `PD_ETHOSCOPE_CACH
 
 * **Shipped derived tables** (enough for `make figures`): `clustering/*.csv`,
   `clustering/pdfKO/*.csv`, `sleep-trace-plot/output/plot_data_summ.csv`,
-  `nmf_analysis/data/{meta.csv,ToSleepVector_aggregated.csv.gz}`,
+  `nmf_analysis/data/{meta.csv,ToSleepVector_aggregated.csv.xz}`,
   `Figure3/bayesian-modelling-interactions/processed/*`; metadata of the flies in
   `extract-sleep-features/metadata/` and `sleep-trace-plot/metadata/`.
 * **Raw data** (tier 2): ethoscope databases (254 GB), raw ERG tables, single-cell atlases.

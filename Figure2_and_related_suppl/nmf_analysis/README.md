@@ -8,7 +8,7 @@ behavior.
 * `make env-nmf` creates the `pd-subgroups-nmf` environment (`envs/nmf.yml`) and builds the
   scikit-learn `nmf_missing` fork.
 * `make fig2` trains the 5-component model on the shipped per-fly sleep vectors
-  (`data/ToSleepVector_aggregated.csv.gz`, flies in `data/meta.csv`) and makes Fig. 2c/d
+  (`data/ToSleepVector_aggregated.csv.xz`, flies in `data/meta.csv`) and makes Fig. 2c/d
   (`scripts/train_models.py`, `scripts/apply_model.py`).
 * `make nmf` regenerates the per-fly vectors from the ethoscope databases in
   `data/raw/ethoscope_results` (`scripts/make_meta.py`, `scripts/generate_vector.py` with GNU

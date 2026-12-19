@@ -26,13 +26,13 @@ def fly_key(exp) -> str:
 
 def packed_vectors_path(behavior: str) -> Path:
     """All per-fly vectors in one table (one column per fly), shipped in the repository"""
-    return s.DATA_DIR / f"{behavior}.csv.gz"
+    return s.DATA_DIR / f"{behavior}.csv.xz"
 
 
 def load_vectors(behavior: str, df_meta: pd.DataFrame):
     """Load the vectors of the flies with status OK in df_meta, in the order of df_meta.
 
-    Reads the packed table data/<behavior>.csv.gz if it exists, otherwise the per-fly
+    Reads the packed table data/<behavior>.csv.xz if it exists, otherwise the per-fly
     files data/transformed/<experiment>/<machine>/<region>/<behavior>.csv
     """
     packed = None
