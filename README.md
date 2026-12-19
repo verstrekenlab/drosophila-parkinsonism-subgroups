@@ -42,7 +42,7 @@ git), so after a tier-2 run `git status` / `git diff` show whether anything chan
 |---|---|---|
 | `make features` | per-fly sleep features `extract-sleep-features/output/2026_kaempf_sleep_features.csv` (main.R) | ~6.5 h, 8.7 GB RAM for all batches; 4 min 49 s, 1.9 GB for one batch (`BATCHES=0082`) |
 | `make traces-data` | `sleep-trace-plot/output/plot_data_summ.csv` (input of Fig. 2b/f/g) | 4 min for one batch (`BATCHES=0082`); all batches run in parallel |
-| `make nmf` | per-fly NMF sleep vectors `nmf_analysis/data/ToSleepVector_aggregated.csv.xz` (input of Fig. 2c/d) | about 2 h 15 min for all 4254 flies with 20 parallel jobs on a busy workstation, reading the databases from a USB drive (disk-bound); 1.9 GB RAM; packing 2 min 40 s. 214 flies get no vector (see `nmf_analysis/README.md`) |
+| `make nmf` | per-fly NMF sleep vectors `nmf_analysis/data/ToSleepVector_aggregated.csv.xz` (input of Fig. 2c/d) | about 2 h 15 min for the 4040 flies of the publication with 20 parallel jobs on a busy workstation, reading the databases from a USB drive (disk-bound); 1.9 GB RAM; packing 2 min 40 s |
 | `make bayes` | `Figure3/bayesian-modelling-interactions/processed/<run>_output.csv` (input of the Fig. 3 plots), via one PyMC model per gene pair | 1 h 36 min, 0.55 GB RAM, 12 GB of model traces in `models/<run>_models/` (276 pairs). A rerun (`BAYES_RUN=repro-test`) reproduced the paper run: 95% HDI bounds within 0.007, and 275/276 pairs got the same call (anne/Tango14 sits on the edge: lower HDI bound 0.003 vs -0.001) |
 | `make scrna` | Supplementary Fig. 11 (runs `FigureS6.ipynb` headless) | needs the two `.h5ad` atlases (not tested here) |
 
@@ -90,6 +90,10 @@ Excel, or the code was not kept); they are listed so that nobody looks for them:
   gives correlations of 0.53-0.99 per feature with the shipped one, not an exact match.
 * The trained 5-component NMF model of the paper is not available; `make figures` retrains it
   (`random_state=0`) on the shipped vectors, so Fig. 2c/d are a re-computation, not a copy.
+  The fit is deterministic for a given `nmf_analysis/data/meta.csv`, but it depends on the order of
+  the flies: training on the same 4040 vectors in another order gave two identical components
+  (r = 0.99, 0.84), two that swapped places (r = 0.998, 0.965) and one that differed (the late-night
+  component).
 
 ## Repository layout
 
@@ -130,7 +134,8 @@ the environment variables `PD_DATA_RAW`, `PD_ETHOSCOPE_ROOT`, `PD_ETHOSCOPE_CACH
 
 * **Shipped derived tables** (enough for `make figures`): `clustering/*.csv`,
   `clustering/pdfKO/*.csv`, `sleep-trace-plot/output/plot_data_summ.csv`,
-  `nmf_analysis/data/{meta.csv,ToSleepVector_aggregated.csv.xz}`,
+  `nmf_analysis/data/{meta.csv,ToSleepVector_aggregated.csv.xz}` (the 4040 flies of
+  `extract-sleep-features/output/2026_kaempf_metadata_pub.csv`, written by `cleanup/cleanup.R`),
   `Figure3/bayesian-modelling-interactions/processed/*`; metadata of the flies in
   `extract-sleep-features/metadata/` and `sleep-trace-plot/metadata/`.
 * **Raw data** (tier 2): ethoscope databases (254 GB), raw ERG tables, single-cell atlases.

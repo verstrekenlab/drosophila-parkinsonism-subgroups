@@ -35,10 +35,13 @@ def main() -> None:
     packed = pd.DataFrame(columns)
     with lzma.open(packed_vectors_path(args.behavior), "wt", preset=9 | lzma.PRESET_EXTREME) as handle:
         packed.to_csv(handle)
-    missing = pd.DataFrame(missing)
-    missing.to_csv(s.DATA_DIR / f"{args.behavior}_missing_flies.csv", index=False)
-    print(f"{packed.shape[1]} flies packed into {packed_vectors_path(args.behavior)}; "
-          f"{len(missing)} flies without vector (see {args.behavior}_missing_flies.csv)")
+    print(f"{packed.shape[1]} flies packed into {packed_vectors_path(args.behavior)}")
+    missing_path = s.DATA_DIR / f"{args.behavior}_missing_flies.csv"
+    if missing:
+        pd.DataFrame(missing).to_csv(missing_path, index=False)
+        print(f"{len(missing)} flies of meta.csv without vector, listed in {missing_path}")
+    elif missing_path.exists():
+        missing_path.unlink()
 
 
 if __name__ == "__main__":

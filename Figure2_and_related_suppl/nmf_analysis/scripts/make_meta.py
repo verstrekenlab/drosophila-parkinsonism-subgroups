@@ -1,8 +1,11 @@
 """Write data/meta.csv: the flies whose sleep vectors enter the NMF.
 
-Same flies as the sleep features (extract-sleep-features/main.R): every fly of
-metadata_combined_KO_with_ID0082-86.csv with complete metadata and status OK.
-Set PD_BATCHES (e.g. "0082 0084") to keep only some ID batches.
+The flies of the publication, i.e. extract-sleep-features/output/2026_kaempf_metadata_pub.csv
+(written by cleanup/cleanup.R; 4040 flies: status OK, database found, sleep features
+computed, park KO excluded). The publication copy of the ethoscope databases
+(ethoscope_results_pub) only contains these flies.
+Set PD_METADATA_PUB to read another file, and PD_BATCHES (e.g. "0082 0084") to keep
+only some ID batches.
 """
 import os
 import re
@@ -11,15 +14,15 @@ import pandas as pd
 
 from nmf_analysis import settings as s
 
-METADATA = os.path.join(
-    s.ROOT_DIR, "..", "extract-sleep-features", "metadata", "metadata_combined_KO_with_ID0082-86.csv"
+METADATA = os.environ.get(
+    "PD_METADATA_PUB",
+    os.path.join(s.ROOT_DIR, "..", "extract-sleep-features", "output", "2026_kaempf_metadata_pub.csv"),
 )
 
 
 def main() -> None:
     meta = pd.read_csv(METADATA, index_col=None)
     meta = meta.loc[:, ~meta.columns.str.startswith("Unnamed")]
-    meta = meta.dropna()
     meta = meta[meta["status"] == "OK"].copy()
     meta["experiment_id"] = meta["ID"].map(lambda x: int(re.sub(r"\D", "", x)))
     batches = os.environ.get("PD_BATCHES", "").strip()
