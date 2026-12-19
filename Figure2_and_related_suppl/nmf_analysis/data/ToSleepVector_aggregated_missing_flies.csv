@@ -1,0 +1,215 @@
+experiment_id,machine_name,region_id,reference_hour,date,status,genotype,ID,background,control_genotype,age,sex,food,fly_no,replicate,Temperature,incubator
+66,ETHOSCOPE_PV_08,1,8,2020-04-17,OK,;;nutcracker[KO],ID0066,w1118,False,1-5 days old,M,fly_food,131,1,25,1
+67,ETHOSCOPE_PV_13,1,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,231,1,25,1
+67,ETHOSCOPE_PV_13,2,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,232,1,25,1
+67,ETHOSCOPE_PV_13,3,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,233,1,25,1
+67,ETHOSCOPE_PV_13,4,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,234,1,25,1
+67,ETHOSCOPE_PV_13,5,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,235,1,25,1
+67,ETHOSCOPE_PV_13,6,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,236,1,25,1
+67,ETHOSCOPE_PV_13,7,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,237,1,25,1
+67,ETHOSCOPE_PV_13,8,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,238,1,25,1
+67,ETHOSCOPE_PV_13,9,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,239,1,25,1
+67,ETHOSCOPE_PV_13,10,8,2020-04-24,OK,;Tango14[KO]_+;,ID0067,w1118,False,1-5 days old,M,fly_food,240,1,25,1
+67,ETHOSCOPE_PV_13,11,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,261,1,25,1
+67,ETHOSCOPE_PV_13,12,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,262,1,25,1
+67,ETHOSCOPE_PV_13,13,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,263,1,25,1
+67,ETHOSCOPE_PV_13,14,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,264,1,25,1
+67,ETHOSCOPE_PV_13,15,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,265,1,25,1
+67,ETHOSCOPE_PV_13,16,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,266,1,25,1
+67,ETHOSCOPE_PV_13,17,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,267,1,25,1
+67,ETHOSCOPE_PV_13,18,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,268,1,25,1
+67,ETHOSCOPE_PV_13,19,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,269,1,25,1
+67,ETHOSCOPE_PV_13,20,8,2020-04-24,OK,;;Dj-1b[KO],ID0067,w1118,False,1-5 days old,M,fly_food,270,1,25,1
+71,ETHOSCOPE_PV_27,3,8,2020-05-22,OK,;Loqs[KO]_+;,ID0071,w1118,False,1-5 days old,M,fly_food,423,1,25,1
+78,ETHOSCOPE_PV_06,12,8,2020-07-10,OK,;;park[KO],ID0078,w1118,False,1-5 days old,M,fly_food,112,1,25,1
+78,ETHOSCOPE_PV_22,16,8,2020-07-10,OK,;;park[KO],ID0078,w1118,False,1-5 days old,M,fly_food,356,1,25,1
+78,ETHOSCOPE_PV_22,17,8,2020-07-10,OK,;;park[KO],ID0078,w1118,False,1-5 days old,M,fly_food,357,1,25,1
+78,ETHOSCOPE_PV_22,18,8,2020-07-10,OK,;;park[KO],ID0078,w1118,False,1-5 days old,M,fly_food,358,1,25,1
+78,ETHOSCOPE_PV_22,19,8,2020-07-10,OK,;;park[KO],ID0078,w1118,False,1-5 days old,M,fly_food,359,1,25,1
+78,ETHOSCOPE_PV_22,20,8,2020-07-10,OK,;;park[KO],ID0078,w1118,False,1-5 days old,M,fly_food,360,1,25,1
+79,ETHOSCOPE_PV_09,14,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,174,1,25,1
+79,ETHOSCOPE_PV_09,15,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,175,1,25,1
+79,ETHOSCOPE_PV_09,16,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,176,1,25,1
+79,ETHOSCOPE_PV_09,17,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,177,1,25,1
+79,ETHOSCOPE_PV_09,19,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,179,1,25,1
+79,ETHOSCOPE_PV_09,20,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,180,1,25,1
+79,ETHOSCOPE_PV_25,16,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,416,1,25,1
+79,ETHOSCOPE_PV_25,17,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,417,1,25,1
+79,ETHOSCOPE_PV_25,18,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,418,1,25,1
+79,ETHOSCOPE_PV_25,19,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,419,1,25,1
+79,ETHOSCOPE_PV_25,20,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,420,1,25,1
+79,ETHOSCOPE_PV_29,11,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,471,1,25,1
+79,ETHOSCOPE_PV_29,12,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,472,1,25,1
+79,ETHOSCOPE_PV_29,13,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,473,1,25,1
+79,ETHOSCOPE_PV_29,14,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,474,1,25,1
+79,ETHOSCOPE_PV_29,15,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,475,1,25,1
+79,ETHOSCOPE_PV_29,16,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,476,1,25,1
+79,ETHOSCOPE_PV_29,17,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,477,1,25,1
+79,ETHOSCOPE_PV_29,19,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,479,1,25,1
+79,ETHOSCOPE_PV_29,20,8,2020-07-17,OK,;;park[KO],ID0079,w1118,False,1-5 days old,M,fly_food,480,1,25,1
+80,ETHOSCOPE_PV_27,4,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,424,1,25,1
+80,ETHOSCOPE_PV_27,5,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,425,1,25,1
+80,ETHOSCOPE_PV_27,6,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,426,1,25,1
+80,ETHOSCOPE_PV_27,7,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,427,1,25,1
+80,ETHOSCOPE_PV_27,8,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,428,1,25,1
+80,ETHOSCOPE_PV_27,9,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,429,1,25,1
+80,ETHOSCOPE_PV_27,10,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,430,1,25,1
+80,ETHOSCOPE_PV_28,4,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,434,1,25,1
+80,ETHOSCOPE_PV_28,5,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,435,1,25,1
+80,ETHOSCOPE_PV_28,6,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,436,1,25,1
+80,ETHOSCOPE_PV_28,7,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,437,1,25,1
+80,ETHOSCOPE_PV_28,8,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,438,1,25,1
+80,ETHOSCOPE_PV_28,9,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,439,1,25,1
+80,ETHOSCOPE_PV_28,10,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,440,1,25,1
+80,ETHOSCOPE_PV_29,2,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,442,1,25,1
+80,ETHOSCOPE_PV_29,3,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,443,1,25,1
+80,ETHOSCOPE_PV_29,4,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,444,1,25,1
+80,ETHOSCOPE_PV_29,5,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,445,1,25,1
+80,ETHOSCOPE_PV_29,6,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,446,1,25,1
+80,ETHOSCOPE_PV_29,7,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,447,1,25,1
+80,ETHOSCOPE_PV_29,8,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,448,1,25,1
+80,ETHOSCOPE_PV_29,9,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,449,1,25,1
+80,ETHOSCOPE_PV_29,10,8,2020-07-24,OK,;;park[KO],ID0080,w1118,False,1-5 days old,M,fly_food,450,1,25,1
+87,ETHOSCOPE_PV_27,14,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,284,1,25,1
+87,ETHOSCOPE_PV_27,15,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,285,1,25,1
+87,ETHOSCOPE_PV_27,16,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,286,1,25,1
+87,ETHOSCOPE_PV_27,18,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,288,1,25,1
+87,ETHOSCOPE_PV_27,19,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,289,1,25,1
+87,ETHOSCOPE_PV_27,20,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,290,1,25,1
+87,ETHOSCOPE_PV_28,12,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,292,1,25,1
+87,ETHOSCOPE_PV_28,13,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,293,1,25,1
+87,ETHOSCOPE_PV_28,14,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,294,1,25,1
+87,ETHOSCOPE_PV_28,15,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,295,1,25,1
+87,ETHOSCOPE_PV_28,16,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,296,1,25,1
+87,ETHOSCOPE_PV_28,17,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,297,1,25,1
+87,ETHOSCOPE_PV_28,18,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,298,1,25,1
+87,ETHOSCOPE_PV_28,19,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,299,1,25,1
+87,ETHOSCOPE_PV_28,20,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,300,1,25,1
+87,ETHOSCOPE_PV_29,11,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,301,1,25,1
+87,ETHOSCOPE_PV_29,12,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,302,1,25,1
+87,ETHOSCOPE_PV_29,13,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,303,1,25,1
+87,ETHOSCOPE_PV_29,14,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,304,1,25,1
+87,ETHOSCOPE_PV_29,15,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,305,1,25,1
+87,ETHOSCOPE_PV_29,16,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,306,1,25,1
+87,ETHOSCOPE_PV_29,17,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,307,1,25,1
+87,ETHOSCOPE_PV_29,18,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,308,1,25,1
+87,ETHOSCOPE_PV_29,19,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,309,1,25,1
+87,ETHOSCOPE_PV_29,20,8,2020-09-11,OK,;;park[KO],ID0087,w1118,False,1-5 days old,M,fly_food,310,1,25,1
+91,ETHOSCOPE_PV_01,13,8,2020-10-09,OK,Rab39[KO]_y;;,ID0091,w1118,True,1-5 days old,M,fly_food,23,1,25,1
+91,ETHOSCOPE_PV_02,19,8,2020-10-09,OK,Pink1[KO]_y;;,ID0091,w1118,False,1-5 days old,M,fly_food,189,1,25,1
+91,ETHOSCOPE_PV_11,11,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,191,1,25,1
+91,ETHOSCOPE_PV_11,12,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,192,1,25,1
+91,ETHOSCOPE_PV_11,13,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,193,1,25,1
+91,ETHOSCOPE_PV_11,15,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,195,1,25,1
+91,ETHOSCOPE_PV_11,16,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,196,1,25,1
+91,ETHOSCOPE_PV_11,17,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,197,1,25,1
+91,ETHOSCOPE_PV_11,18,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,198,1,25,1
+91,ETHOSCOPE_PV_11,19,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,199,1,25,1
+91,ETHOSCOPE_PV_11,20,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,200,1,25,1
+91,ETHOSCOPE_PV_12,11,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,201,1,25,1
+91,ETHOSCOPE_PV_12,12,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,202,1,25,1
+91,ETHOSCOPE_PV_12,13,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,203,1,25,1
+91,ETHOSCOPE_PV_12,14,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,204,1,25,1
+91,ETHOSCOPE_PV_12,15,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,205,1,25,1
+91,ETHOSCOPE_PV_12,16,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,206,1,25,1
+91,ETHOSCOPE_PV_12,17,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,207,1,25,1
+91,ETHOSCOPE_PV_12,18,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,208,1,25,1
+91,ETHOSCOPE_PV_12,19,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,209,1,25,1
+91,ETHOSCOPE_PV_12,20,8,2020-10-09,OK,;;park[KO],ID0091,w1118,False,1-5 days old,M,fly_food,210,1,25,1
+93,ETHOSCOPE_PV_04,11,8,2020-10-23,OK,;;Gdh[KO]_+,ID0093,w1118,False,1-5 days old,M,fly_food,91,1,25,1
+122,ETHOSCOPE_PV_06,1,8,2021-07-15,OK,;;GBAKO reinject CG line 22-8,ID0122,w1118,False,1-5 days old,M,fly food,81,1,25,1
+122,ETHOSCOPE_PV_06,2,8,2021-07-15,OK,;;GBAKO reinject CG line 22-8,ID0122,w1118,False,1-5 days old,M,fly food,82,1,25,1
+122,ETHOSCOPE_PV_06,3,8,2021-07-15,OK,;;GBAKO reinject CG line 22-8,ID0122,w1118,False,1-5 days old,M,fly food,83,1,25,1
+122,ETHOSCOPE_PV_06,4,8,2021-07-15,OK,;;GBAKO reinject CG line 22-8,ID0122,w1118,False,1-5 days old,M,fly food,84,1,25,1
+122,ETHOSCOPE_PV_06,5,8,2021-07-15,OK,;;GBAKO reinject CG line 22-8,ID0122,w1118,False,1-5 days old,M,fly food,85,1,25,1
+124,ETHOSCOPE_PV_03,8,8,2021-07-29,OK,w1118,ID0124,w1118,True,1-5 days old,M,fly food,28,1,25,1
+124,ETHOSCOPE_PV_03,9,8,2021-07-29,OK,w1118,ID0124,w1118,True,1-5 days old,M,fly food,29,1,25,1
+124,ETHOSCOPE_PV_03,10,8,2021-07-29,OK,w1118,ID0124,w1118,True,1-5 days old,M,fly food,30,1,25,1
+125,ETHOSCOPE_PV_06,4,8,2021-08-05,OK,;;GBAKO reinject CG line 22-8,ID0125,w1118,False,1-5 days old,M,fly food,84,1,25,1
+181,ETHOSCOPE_PV_03,1,8,2025-07-03,OK,Park KO,ID0181,w1118,True,1-5 days old,M,fly food,1,1,25,1
+181,ETHOSCOPE_PV_03,2,8,2025-07-03,OK,Park KO,ID0181,w1118,True,1-5 days old,M,fly food,2,1,25,1
+181,ETHOSCOPE_PV_03,3,8,2025-07-03,OK,Park KO,ID0181,w1118,True,1-5 days old,M,fly food,3,1,25,1
+181,ETHOSCOPE_PV_03,4,8,2025-07-03,OK,Park KO,ID0181,w1118,True,1-5 days old,M,fly food,4,1,25,1
+181,ETHOSCOPE_PV_03,5,8,2025-07-03,OK,Park KO,ID0181,w1118,True,1-5 days old,M,fly food,5,1,25,1
+181,ETHOSCOPE_PV_03,6,8,2025-07-03,OK,Park KO,ID0181,w1118,True,1-5 days old,M,fly food,6,1,25,1
+181,ETHOSCOPE_PV_03,7,8,2025-07-03,OK,Park KO,ID0181,w1118,True,1-5 days old,M,fly food,7,1,25,1
+181,ETHOSCOPE_PV_03,9,8,2025-07-03,OK,Park KO,ID0181,w1118,True,1-5 days old,M,fly food,9,1,25,1
+181,ETHOSCOPE_PV_03,10,8,2025-07-03,OK,Park KO,ID0181,w1118,True,1-5 days old,M,fly food,10,1,25,1
+181,ETHOSCOPE_PV_04,1,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,21,1,25,1
+181,ETHOSCOPE_PV_04,2,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,22,1,25,1
+181,ETHOSCOPE_PV_04,3,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,23,1,25,1
+181,ETHOSCOPE_PV_04,5,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,25,1,25,1
+181,ETHOSCOPE_PV_04,6,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,26,1,25,1
+181,ETHOSCOPE_PV_04,8,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,28,1,25,1
+181,ETHOSCOPE_PV_04,9,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,29,1,25,1
+181,ETHOSCOPE_PV_04,10,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,30,1,25,1
+181,ETHOSCOPE_PV_05,11,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,51,1,25,1
+181,ETHOSCOPE_PV_05,12,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,52,1,25,1
+181,ETHOSCOPE_PV_05,13,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,53,1,25,1
+181,ETHOSCOPE_PV_05,15,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,55,1,25,1
+181,ETHOSCOPE_PV_05,16,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,56,1,25,1
+181,ETHOSCOPE_PV_05,17,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,57,1,25,1
+181,ETHOSCOPE_PV_05,19,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,59,1,25,1
+181,ETHOSCOPE_PV_05,20,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,60,1,25,1
+181,ETHOSCOPE_PV_07,1,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,81,1,25,1
+181,ETHOSCOPE_PV_07,2,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,82,1,25,1
+181,ETHOSCOPE_PV_07,3,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,83,1,25,1
+181,ETHOSCOPE_PV_07,4,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,84,1,25,1
+181,ETHOSCOPE_PV_07,5,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,85,1,25,1
+181,ETHOSCOPE_PV_07,6,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,86,1,25,1
+181,ETHOSCOPE_PV_07,7,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,87,1,25,1
+181,ETHOSCOPE_PV_07,9,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,89,1,25,1
+181,ETHOSCOPE_PV_07,10,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,90,1,25,1
+181,ETHOSCOPE_PV_11,10,8,2025-07-03,OK,w1118,ID0181,w1118,False,1-5 days old,M,fly food,130,1,25,1
+181,ETHOSCOPE_PV_11,11,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,131,1,25,1
+181,ETHOSCOPE_PV_11,12,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,132,1,25,1
+181,ETHOSCOPE_PV_11,15,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,135,1,25,1
+181,ETHOSCOPE_PV_11,16,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,136,1,25,1
+181,ETHOSCOPE_PV_11,17,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,137,1,25,1
+181,ETHOSCOPE_PV_11,19,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,139,1,25,1
+181,ETHOSCOPE_PV_11,20,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,140,1,25,1
+181,ETHOSCOPE_PV_16,11,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,151,1,25,1
+181,ETHOSCOPE_PV_16,12,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,152,1,25,1
+181,ETHOSCOPE_PV_16,13,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,153,1,25,1
+181,ETHOSCOPE_PV_16,14,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,154,1,25,1
+181,ETHOSCOPE_PV_16,15,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,155,1,25,1
+181,ETHOSCOPE_PV_16,16,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,156,1,25,1
+181,ETHOSCOPE_PV_16,18,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,158,1,25,1
+181,ETHOSCOPE_PV_16,19,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,159,1,25,1
+181,ETHOSCOPE_PV_16,20,8,2025-07-03,OK,Park KO,ID0181,w1118,False,1-5 days old,M,fly food,160,1,25,1
+182,ETHOSCOPE_PV_03,1,8,2025-07-10,OK,Park KO,ID0182,w1118,True,1-5 days old,M,fly food,1,1,25,1
+182,ETHOSCOPE_PV_03,2,8,2025-07-10,OK,Park KO,ID0182,w1118,True,1-5 days old,M,fly food,2,1,25,1
+182,ETHOSCOPE_PV_03,3,8,2025-07-10,OK,Park KO,ID0182,w1118,True,1-5 days old,M,fly food,3,1,25,1
+182,ETHOSCOPE_PV_03,4,8,2025-07-10,OK,Park KO,ID0182,w1118,True,1-5 days old,M,fly food,4,1,25,1
+182,ETHOSCOPE_PV_03,5,8,2025-07-10,OK,Park KO,ID0182,w1118,True,1-5 days old,M,fly food,5,1,25,1
+182,ETHOSCOPE_PV_03,6,8,2025-07-10,OK,Park KO,ID0182,w1118,True,1-5 days old,M,fly food,6,1,25,1
+182,ETHOSCOPE_PV_03,7,8,2025-07-10,OK,Park KO,ID0182,w1118,True,1-5 days old,M,fly food,7,1,25,1
+182,ETHOSCOPE_PV_06,11,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,51,1,25,1
+182,ETHOSCOPE_PV_06,12,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,52,1,25,1
+182,ETHOSCOPE_PV_06,13,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,53,1,25,1
+182,ETHOSCOPE_PV_06,14,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,54,1,25,1
+182,ETHOSCOPE_PV_06,15,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,55,1,25,1
+182,ETHOSCOPE_PV_06,16,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,56,1,25,1
+182,ETHOSCOPE_PV_06,17,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,57,1,25,1
+182,ETHOSCOPE_PV_06,18,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,58,1,25,1
+182,ETHOSCOPE_PV_06,19,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,59,1,25,1
+182,ETHOSCOPE_PV_16,15,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,115,1,25,1
+182,ETHOSCOPE_PV_16,16,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,116,1,25,1
+182,ETHOSCOPE_PV_16,20,8,2025-07-10,OK,Park KO,ID0182,w1118,False,1-5 days old,M,fly food,120,1,25,1
+183,ETHOSCOPE_PV_05,1,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,21,1,25,1
+183,ETHOSCOPE_PV_05,2,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,22,1,25,1
+183,ETHOSCOPE_PV_05,3,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,23,1,25,1
+183,ETHOSCOPE_PV_05,4,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,24,1,25,1
+183,ETHOSCOPE_PV_05,5,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,25,1,25,1
+183,ETHOSCOPE_PV_05,6,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,26,1,25,1
+183,ETHOSCOPE_PV_05,7,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,27,1,25,1
+183,ETHOSCOPE_PV_05,8,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,28,1,25,1
+183,ETHOSCOPE_PV_05,10,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,30,1,25,1
+183,ETHOSCOPE_PV_06,1,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,41,1,25,1
+183,ETHOSCOPE_PV_06,2,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,42,1,25,1
+183,ETHOSCOPE_PV_06,4,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,44,1,25,1
+183,ETHOSCOPE_PV_06,6,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,46,1,25,1
+183,ETHOSCOPE_PV_06,7,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,47,1,25,1
+183,ETHOSCOPE_PV_06,8,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,48,1,25,1
+183,ETHOSCOPE_PV_06,9,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,49,1,25,1
+183,ETHOSCOPE_PV_06,10,8,2025-07-17,OK,Park KO,ID0183,w1118,False,1-5 days old,M,fly food,50,1,25,1

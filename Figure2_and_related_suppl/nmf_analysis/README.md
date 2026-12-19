@@ -14,6 +14,21 @@ behavior.
   `data/raw/ethoscope_results` (`scripts/make_meta.py`, `scripts/generate_vector.py` with GNU
   parallel, `scripts/pack_vectors.py`).
 
+The shipped `data/ToSleepVector_aggregated.csv.xz` (10 MB, xz-compressed CSV, one row per fly)
+holds 4040 of the 4254 flies in `data/meta.csv`. It was generated from the `ethoscope_results_pub`
+copy of the databases. The other 214 flies are listed in `data/ToSleepVector_aggregated_missing_flies.csv`:
+
+* for 68 flies the database is not in that copy (ID0067 PV_13, ID0078 PV_22, ID0079 PV_09/PV_29,
+  ID0087 PV_27/28/29, ID0182 PV_16);
+* for 146 flies the database has no table for the fly's ROI (`no such table: ROI_n`), i.e. no
+  tracking data were stored for that region.
+
+Generating the vectors is limited by disk reads; on a USB drive, prefetching each
+database (`cat file.db > /dev/null`) before running its flies in parallel took 1 h 35 min for
+the 382 databases (plus about 40 min for a first batch of 493 flies), 1.9 GB RAM.
+`generate_vector.py --date` picks the database of that date when a machine folder holds
+several (ID0130-ID0133 also contain a database of another date).
+
 The manual steps below are the original instructions; `data/`, `models/`, `results/` and
 `logs/` are relative to this folder (`nmf_analysis/`), and the databases are read from
 `$PD_ETHOSCOPE_ROOT` (default `data/raw`).

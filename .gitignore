@@ -58,4 +58,5 @@ Figure2_and_related_suppl/clustering/pdfKO/output/
 !Figure2_and_related_suppl/sleep-trace-plot/metadata/metadata_Rab39_ipla_1.csv
 !Figure2_and_related_suppl/clustering/pdfKO/*.csv
 !Figure2_and_related_suppl/nmf_analysis/data/meta.csv
+!Figure2_and_related_suppl/nmf_analysis/data/ToSleepVector_aggregated_missing_flies.csv
 !Figure3/bayesian-modelling-interactions/processed/*.csv
