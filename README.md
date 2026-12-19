@@ -32,7 +32,7 @@ The analysis has two tiers:
 | Tier | Command | Needs | Runtime (64-core workstation) |
 |---|---|---|---|
 | Environments | `make envs` | internet | ~15 min with a warm package cache (R 1-2 min, NMF 8 min: compiles the scikit-learn fork, Bayes 1-2 min, scanpy <1 min); longer on a fresh machine |
-| 1. Figures from derived tables | `make figures` | nothing else | RUNTIME_FIGURES |
+| 1. Figures from derived tables | `make figures` | nothing else | 16 min, 1 GB RAM (fresh clone, busy 64-core workstation). Almost all of it is training the NMF model on 4040 flies (`make fig2-nmf`); `make fig3 fig4` takes under 30 s and the R parts of `make fig2` about 15 s. Outputs are deterministic: two runs gave identical NMF results |
 | 2. Everything from raw data | `make get_data`, then `make raw` (or the single targets below) | `data/raw/` (see [`data/README.md`](data/README.md)) | many hours, see below |
 
 Tier 2 regenerates the derived tables that tier 1 reads, *in place* (they are tracked by
