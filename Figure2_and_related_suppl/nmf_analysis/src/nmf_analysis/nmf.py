@@ -41,6 +41,7 @@ def load_vectors(behavior: str, df_meta: pd.DataFrame):
         packed = pd.read_csv(packed_vectors_path(behavior), index_col=0)
     df_vec = []
     df_vec_meta = []
+    missing = 0
     for _, exp in df_meta.iterrows():
         if exp.status == "OK":
             directory = get_directory(
@@ -57,7 +58,11 @@ def load_vectors(behavior: str, df_meta: pd.DataFrame):
                 for _ in range(len(df_vec_exp.columns)):
                     df_vec_meta.append(exp)
             except FileNotFoundError:
-                logging.error("Not found: {}".format(directory))
+                missing += 1
+                if packed is None:
+                    logging.error("Not found: {}".format(directory))
+    if missing:
+        logging.warning("%d flies of meta.csv have no %s vector", missing, behavior)
     return df_vec, df_vec_meta
 
 
