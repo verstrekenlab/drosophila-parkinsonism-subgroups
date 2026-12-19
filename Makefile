@@ -137,7 +137,7 @@ bayes:
 scrna:
 	mkdir -p $(FIGURES)/FigureS11
 	cd Parkinsonism_gene_expression_flybrain_body && $(RUN) $(ENV_SC) python -m nbconvert \
-	  --to notebook --execute FigureS6.ipynb --output-dir $(FIGURES)/FigureS11 --output FigureS6_executed.ipynb
+	  --to notebook --execute --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=-1 FigureS6.ipynb --output-dir $(FIGURES)/FigureS11 --output FigureS6_executed.ipynb
 
 raw: features traces-data nmf bayes scrna figures
 
