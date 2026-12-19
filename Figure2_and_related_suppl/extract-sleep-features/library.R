@@ -556,6 +556,7 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
   linked_rows <- metadata$metadata_row
   missing_flies <- curated_metadata[!metadata_row %in% linked_rows, ]
   missing_flies[, metadata_row := NULL]
+  missing_flies[, reason := rep("database file not found", .N)]
   if (nrow(missing_flies) > 0) {
     message(sprintf("ID%s: %d flies not found in the ethoscope database", batch_id, nrow(missing_flies)))
   }
@@ -697,6 +698,19 @@ analyse_ID_batch <- function(batch_id, root, ethoscope_cache = NULL, testing=FAL
 
   # Bring back the genotype from the metadata
   output_dt <- merge(behavr::meta(dt)[, .(id, genotype)], output_dt, by = "id", all.x = FALSE, all.y = TRUE)
+
+  # Flies found in the database whose tracking is so sparse that scopr returns no data for them
+  # (e.g. "Data is too sparse" in the movement annotation): merge_behavr_all keeps only flies
+  # with both sleep and movement data, so they have no features. Report them as missing.
+  sparse <- !found_metadata$id %in% as.character(output_dt$id)
+  if (any(sparse)) {
+    message(sprintf("ID%s: %d flies with too sparse tracking to compute features", batch_id, sum(sparse)))
+    missing_flies <- data.table::rbindlist(list(
+      missing_flies,
+      found_metadata[sparse, ][, reason := "too sparse tracking (no data after annotation)"]
+    ), fill = TRUE)
+    found_metadata <- found_metadata[!sparse, ]
+  }
 
   ### -- Export
   export_table(output_dt, "sleep_fraction_night", batch_id, "A2", output_dir = output_dir)
