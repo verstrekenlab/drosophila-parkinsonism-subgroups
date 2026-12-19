@@ -45,9 +45,9 @@ metadata <- data.table::rbindlist(lapply(out, `[[`, "metadata"))
 dir.create("output", showWarnings = FALSE)
 data.table::fwrite(file = "output/2026_kaempf_sleep_features.csv", x = sleep_features)
 
-# Metadata of the flies (status OK) whose ethoscope database could not be found
+# Metadata of the flies (status OK) whose ethoscope database could not be found,
+# or whose tracking was too sparse to compute features (column reason)
 missing_flies <- data.table::rbindlist(lapply(out, `[[`, "missing"), fill = TRUE)
-if (nrow(missing_flies) > 0) missing_flies[, reason := "database file not found"]
 
 # Flies (status OK) of IDs in the metadata that have no folder in ROOT, so they were never processed
 # (same curation as analyse_ID_batch in library.R)
@@ -57,10 +57,11 @@ all_metadata <- all_metadata[complete.cases(all_metadata) & status == "OK", ]
 no_folder <- all_metadata[!ID %in% paste0("ID", BATCHES), ]
 no_folder[, reason := sprintf("no folder %s in the ethoscope database", ID)]
 missing_flies <- data.table::rbindlist(list(missing_flies, no_folder), fill = TRUE)
+if (!"id" %in% names(missing_flies)) missing_flies[, id := NA_character_]
 data.table::setorder(missing_flies, ID, machine_name, region_id)
 missing_flies[, ethoscope_number := gsub(x = machine_name, replacement = "", pattern = "ETHOSCOPE_PV_")]
-missing_flies[, missing_file := paste0(date, "_HH-MM-SS_1", ethoscope_number, "bbd42625f433eb4bd2b44f811738e.db")]
+missing_flies[, missing_file := ifelse(is.na(id), paste0(date, "_HH-MM-SS_1", ethoscope_number, "bbd42625f433eb4bd2b44f811738e.db"), NA_character_)]
 data.table::fwrite(file = "output/2026_kaempf_missing_flies.csv", x = missing_flies)
 data.table::fwrite(file = "output/metadata.csv", x = metadata)
 
-message(sprintf("%d flies not found in the ethoscope database, see output/2026_kaempf_missing_flies.csv", nrow(missing_flies)))
+message(sprintf("%d flies missing from the sleep features, see output/2026_kaempf_missing_flies.csv", nrow(missing_flies)))
