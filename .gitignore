@@ -33,3 +33,29 @@ old_library.
 plot_data_old.R
 Untitled.ipynb
 *pyc
+# --- reproducible figures (top-level Makefile) ---
+# outputs
+/figures/
+/data/raw/*
+!/data/raw/.gitkeep
+/data/cache/
+Figure2_and_related_suppl/extract-sleep-features/output/
+Figure2_and_related_suppl/nmf_analysis/data/transformed/*
+!Figure2_and_related_suppl/nmf_analysis/data/transformed/.gitkeep
+Figure2_and_related_suppl/nmf_analysis/models/
+Figure2_and_related_suppl/nmf_analysis/results/
+Figure2_and_related_suppl/nmf_analysis/logs/
+Figure2_and_related_suppl/nmf_analysis/data/raw/*
+!Figure2_and_related_suppl/nmf_analysis/data/raw/.gitkeep
+Figure3/bayesian-modelling-interactions/models/
+Figure3/jaccard/database.json
+Figure2_and_related_suppl/clustering/output/
+Figure2_and_related_suppl/clustering/pdfKO/output/
+# derived tables shipped with the repository so that `make figures` needs no raw data
+!Figure2_and_related_suppl/sleep-trace-plot/output/plot_data_summ.csv
+!Figure2_and_related_suppl/sleep-trace-plot/metadata/metadata_pdfKO_1.csv
+!Figure2_and_related_suppl/sleep-trace-plot/metadata/metadata_PINK1_Park1_21.csv
+!Figure2_and_related_suppl/sleep-trace-plot/metadata/metadata_Rab39_ipla_1.csv
+!Figure2_and_related_suppl/clustering/pdfKO/*.csv
+!Figure2_and_related_suppl/nmf_analysis/data/meta.csv
+!Figure3/bayesian-modelling-interactions/processed/*.csv
