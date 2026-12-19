@@ -1,0 +1,14 @@
+# Python 3.13 environment for the Bayesian genetic-interaction modelling (Figure 3),
+# with the exact package versions captured in
+# Figure3/bayesian-modelling-interactions/env_capture_20251223_103745/pip_freeze.txt
+#   mamba env create -f envs/bayes.yml
+name: pd-subgroups-bayes
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.13.7
+  - pip
+  - cxx-compiler   # PyTensor compiles C code at run time
+  - pip:
+      - -r bayes-requirements.txt

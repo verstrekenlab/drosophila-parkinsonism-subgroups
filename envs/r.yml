@@ -1,0 +1,41 @@
+# R environment for every R script in this repository:
+#   Figure 2: extract-sleep-features (main.R/library.R), sleep-trace-plot, clustering (heatmap + PCA)
+#   Figure 3: jaccard;  Figure 4: Fisher test
+# R version and package versions follow the R42 environment (R 4.4.1) in which the
+# published sleep features were recomputed.  The rethomics packages (behavr, scopr,
+# sleepr, ggetho) and ggbiplot are not on conda-forge: `make envs` installs them afterwards with
+# envs/r-github.R at pinned commits.
+#   mamba env create -f envs/r.yml && mamba run -n pd-subgroups-r Rscript envs/r-github.R
+name: pd-subgroups-r
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - r-base=4.4.1
+  - git
+  - r-remotes
+  # rethomics dependencies
+  - r-data.table
+  - r-readr
+  - r-stringr
+  - r-rsqlite
+  - r-magrittr
+  - r-memoise
+  - r-zoo
+  - r-purrr
+  - r-rlang
+  - r-r6
+  - r-rjson
+  - r-digest
+  - r-dplyr
+  - r-jsonlite
+  # plotting (sleep traces)
+  - r-ggplot2
+  - r-patchwork
+  - r-ggprism
+  - r-colorspace
+  - r-svglite
+  # Figure 2 clustering + PCA
+  - r-pheatmap
+  - r-writexl
+  - r-corrplot

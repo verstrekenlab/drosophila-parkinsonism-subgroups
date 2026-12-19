@@ -1,0 +1,22 @@
+# Python 3.9 environment for the NMF analysis (Figure2_and_related_suppl/nmf_analysis).
+# Runtime dependencies are pinned from nmf_analysis/poetry.lock (requirements.txt).
+# scikit-learn must be the TomDLT `nmf_missing` fork (NMF with missing values,
+# https://github.com/scikit-learn/scikit-learn/pull/8474); it is built from source by
+# `make envs` after this file is created (it needs --no-build-isolation):
+#   mamba env create -f envs/nmf.yml
+#   mamba run -n pd-subgroups-nmf pip install --no-build-isolation \
+#     "scikit-learn @ git+https://github.com/TomDLT/scikit-learn.git@4269109c973feec98ecb86bf5611ddf312ba6c2a"
+name: pd-subgroups-nmf
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.9
+  - pip
+  # GCC 12: the 2022 fork does not compile with GCC >= 14 (incompatible-pointer-types errors)
+  - gcc_linux-64=12
+  - gxx_linux-64=12
+  - parallel        # GNU parallel, used to generate the per-fly vectors
+  - pip:
+      - -r ../Figure2_and_related_suppl/nmf_analysis/requirements.txt
+      - cython==0.29.37
