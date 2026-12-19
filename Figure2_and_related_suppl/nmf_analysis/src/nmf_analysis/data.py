@@ -15,7 +15,7 @@ from .settings import logger
 
 
 def get_fly_data(
-    experiment_id: int, machine_name: str, region_id: int, reference_hour=9
+    experiment_id: int, machine_name: str, region_id: int, reference_hour=9, date=None
 ) -> pd.DataFrame:
     """Returns the position tracking data for a single fly.
 
@@ -58,6 +58,12 @@ def get_fly_data(
         s.DATA_RAW, f"ID{experiment_id:04d}", "**", machine_name, "*", "*.db"
     )
     ALL_DB = list(glob.glob(DB_glob, recursive=True))
+    # Some batches hold more than one database of the same machine (e.g. ID0130-ID0133,
+    # ETHOSCOPE_PV_01); when the recording date is known, keep the database(s) of that date
+    if date is not None and len(ALL_DB) > 1:
+        same_date = [db for db in ALL_DB if os.path.basename(os.path.dirname(db)).startswith(f"{date}_")]
+        if same_date:
+            ALL_DB = same_date
 
     DB = False
     if len(ALL_DB) == 0:
@@ -174,6 +180,7 @@ def generate_vectors(
     region_id: int,
     reference_hour: int,
     transformers: List,
+    date=None,
 ) -> Dict[str, pd.DataFrame]:
     """Create location heatmaps for each fly in each experiment.
 
@@ -183,7 +190,7 @@ def generate_vectors(
 
     """
     vecs = {}
-    df = get_fly_data(experiment_id, machine_name, region_id, reference_hour)
+    df = get_fly_data(experiment_id, machine_name, region_id, reference_hour, date)
     for transformer in transformers:
         vecs[transformer] = transformer.fit_transform(df)
     return vecs

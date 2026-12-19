@@ -38,6 +38,11 @@ def generate() -> None:
         type=int,
         help="",
     )
+    parser.add_argument(
+        "--date",
+        default=None,
+        help="recording date (YYYY-MM-DD), used to pick the database when a machine has several",
+    )
     args = parser.parse_args()
 
     transformers = []
@@ -59,6 +64,7 @@ def generate() -> None:
         args.region_id,
         args.reference_hour,
         transformers,
+        date=args.date,
     )
     outdir = os.path.join(
         s.DATA_TRANSFORMED,

@@ -1,5 +1,6 @@
 import logging
 import os
+from pathlib import Path
 
 import joblib
 import matplotlib.pyplot as plt
@@ -18,23 +19,52 @@ from .utils import get_directory
 from .visualisation import plot_vec
 
 
-def train_model(behavior: str, smoothing_sigma: int, nb_components: int):
-    # 1 - Load data
+def fly_key(exp) -> str:
+    """Column name of a fly in the packed vector table, e.g. 0082/ETHOSCOPE_PV_01/01"""
+    return str(get_directory(Path("."), exp.experiment_id, exp.machine_name, exp.region_id))
+
+
+def packed_vectors_path(behavior: str) -> Path:
+    """All per-fly vectors in one table (one column per fly), shipped in the repository"""
+    return s.DATA_DIR / f"{behavior}.csv.gz"
+
+
+def load_vectors(behavior: str, df_meta: pd.DataFrame):
+    """Load the vectors of the flies with status OK in df_meta, in the order of df_meta.
+
+    Reads the packed table data/<behavior>.csv.gz if it exists, otherwise the per-fly
+    files data/transformed/<experiment>/<machine>/<region>/<behavior>.csv
+    """
+    packed = None
+    if packed_vectors_path(behavior).exists():
+        logging.info("Reading %s", packed_vectors_path(behavior))
+        packed = pd.read_csv(packed_vectors_path(behavior), index_col=0)
     df_vec = []
     df_vec_meta = []
-    df_meta = pd.read_csv(os.path.join(s.DATA_TRANSFORMED, "meta.csv"))
     for _, exp in df_meta.iterrows():
         if exp.status == "OK":
             directory = get_directory(
                 s.DATA_TRANSFORMED, exp.experiment_id, exp.machine_name, exp.region_id
             )
             try:
-                df_vec_exp = pd.read_csv(directory / f"{behavior}.csv", index_col=0)
+                if packed is not None:
+                    if fly_key(exp) not in packed.columns:
+                        raise FileNotFoundError
+                    df_vec_exp = packed[[fly_key(exp)]].rename(columns={fly_key(exp): "0"})
+                else:
+                    df_vec_exp = pd.read_csv(directory / f"{behavior}.csv", index_col=0)
                 df_vec.append(df_vec_exp)
                 for _ in range(len(df_vec_exp.columns)):
                     df_vec_meta.append(exp)
             except FileNotFoundError:
                 logging.error("Not found: {}".format(directory))
+    return df_vec, df_vec_meta
+
+
+def train_model(behavior: str, smoothing_sigma: int, nb_components: int):
+    # 1 - Load data
+    df_meta = pd.read_csv(s.DATA_DIR / "meta.csv")
+    df_vec, df_vec_meta = load_vectors(behavior, df_meta)
     df_vec = pd.concat(df_vec, axis=1)
     df_vec.index = pd.TimedeltaIndex(df_vec.index)
     df_vec_meta = pd.concat(df_vec_meta, axis=1).T
@@ -45,6 +75,7 @@ def train_model(behavior: str, smoothing_sigma: int, nb_components: int):
     df = pd.DataFrame(data=heatmap, index=df_vec.index)
     plot_vec(df, robust=True, ax=ax, xlabel="Fly")
     fig.savefig(s.MODEL_DIR / f"{behavior}_{nb_components}c_heatmap.png")
+    fig.savefig(s.FIGURES_DIR / f"Fig2c_{behavior}_{nb_components}c_heatmap.png")
 
     # 3 - NMF
     model = NMFVectorizer(nb_components)
@@ -67,26 +98,12 @@ def train_model(behavior: str, smoothing_sigma: int, nb_components: int):
     fig, ax = plt.subplots(figsize=(model.n_components, 10))
     plot_vec(df, robust=False, ax=ax, xlabel="Component")
     fig.savefig(s.MODEL_DIR / f"{behavior}_{nb_components}c_components.png")
+    fig.savefig(s.FIGURES_DIR / f"Fig2d_{behavior}_{nb_components}c_components.png")
 
 
 def apply_model(behavior, nb_components, smoothing_sigma, df_meta):
     # 1 - Load data
-    df_vec = []
-    df_vec_meta = []
-    for _, exp in df_meta.iterrows():
-        if exp.status == "OK":
-            directory = get_directory(
-                s.DATA_TRANSFORMED, exp.experiment_id, exp.machine_name, exp.region_id
-            )
-            try:
-                df_vec_exp = pd.read_csv(
-                    os.path.join(directory, f"{behavior}.csv"), index_col=0
-                )
-                df_vec.append(df_vec_exp)
-                for _ in range(len(df_vec_exp.columns)):
-                    df_vec_meta.append(exp)
-            except FileNotFoundError:
-                logging.error("Not found: {}".format(directory))
+    df_vec, df_vec_meta = load_vectors(behavior, df_meta)
     df_vec = pd.concat(df_vec, axis=1)
     df_vec_meta = pd.concat(df_vec_meta, axis=1).T
 
