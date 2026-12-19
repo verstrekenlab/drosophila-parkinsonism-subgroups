@@ -12,7 +12,9 @@ Rscript main.R
 
 ## What is produced
 
-Inputs: `metadata/metadata_combined_KO_with_ID0082-86.csv` (which flies to load) and `paths.txt` (where the ethoscope databases and the cache live).
+Inputs: `metadata/metadata_combined_KO_with_ID0082-86.csv` (which flies to load) and `paths.txt` (where the ethoscope databases and the cache live; default `../../data/raw/ethoscope_results` and `../../data/cache`, overridden by the environment variables `PD_ETHOSCOPE_ROOT` and `PD_ETHOSCOPE_CACHE`; `PD_BATCHES="0082 0084"` restricts the run to some batches). From the repository root: `make features`.
+
+Per-batch tables and QC plots are written to `output/per_batch/` (`PD_BATCH_OUTPUT_DIR`).
 
 `output/2026_kaempf_missing_flies.csv` lists the metadata of flies (status OK) whose ethoscope database could not be found; they are left out of the features table.
 

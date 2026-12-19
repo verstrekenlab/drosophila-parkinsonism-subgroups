@@ -2,7 +2,7 @@
 
 | Folder | What it does |
 |---|---|
-| `bayesian-modelling-interactions/` | Bayesian model of genetic interactions (current run: 2025-09-17). `run.py` (or `2025-09-17_Bayesian-modelling_run.ipynb`) reads `raw/`, writes `processed/` and one model per gene pair to `models/`; `2025-09-17_Bayesian-modelling_view.ipynb` reads them and writes `processed/*_output.csv`, `processed/*_95hdi.csv` and `figures/`. `archive_2024/` keeps the 2024 runs (raw data, outputs, notebooks, figures). |
-| `jaccard/` | Jaccard similarity between the sleep-based subgroups and the genetic-interaction trees (`Jaccard.R`), plus the shuffle test (`make_gi_sleep_database.R` writes `database.json`, `shuffle_gi.R` reads it) and the 2024 notebooks. |
+| `bayesian-modelling-interactions/` | Bayesian model of genetic interactions (current run: 2025-09-17). `run.py` reads the raw ERG tables from `data/raw/erg/` (`PD_DATA_RAW`), writes `processed/` and one model per gene pair to `models/<run>_models/`; `summarise_models.py` (computation cells of `2025-09-17_Bayesian-modelling_view.ipynb`) writes `processed/<run>_output.csv` (`make bayes`); `make_figures.py` (plotting cells) makes the figures from it (`make fig3`). The `processed/` tables of the 2025-09-17 run are shipped. |
+| `jaccard/` | Jaccard similarity between the sleep-based subgroups and the genetic-interaction trees (`Jaccard.R`), plus the permutation test (`make_gi_sleep_database.R` writes `database.json`, `shuffle_gi.R` reads it; seed `PD_SEED`). |
 
 Run each script from inside its own folder.
