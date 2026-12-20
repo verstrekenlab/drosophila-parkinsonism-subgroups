@@ -124,10 +124,12 @@ the environment variables `PD_DATA_RAW`, `PD_ETHOSCOPE_ROOT`, `PD_ETHOSCOPE_CACH
 | `pd-subgroups-bayes` | [`envs/bayes.yml`](envs/bayes.yml) | Python 3.13.7, PyMC 5.25.1, pymc-extras 0.5.0, ArviZ 0.22.0: the exact `pip freeze` of the run ([`env_capture_20251223_103745/`](Figure3/bayesian-modelling-interactions/env_capture_20251223_103745)) |
 | `pd-subgroups-scanpy` | [`envs/scanpy.yml`](envs/scanpy.yml) (+ explicit [`scanpy-linux-64.lock`](envs/scanpy-linux-64.lock)) | Python 3.10, scanpy 1.9.6, anndata 0.8.0 |
 
-> **TODO (owner):** the scopr and sleepr commits in `envs/r-github.R` are placeholders until
-> the local edits of those packages used on the analysis workstation are pushed to GitHub.
-> With the current commits, `make features BATCHES=0082` and `make traces-data BATCHES=0082`
-> reproduce the workstation's output for that batch exactly.
+> The scopr (`583204b`) and sleepr (`d9ca462`) commits pinned in `envs/r-github.R` contain
+> the edits used on the analysis workstation for the published features (scopr
+> `time_system` argument, sleepr `velocity_detector.R`). `envs/r-github.R` installs with
+> `git clone` (no GitHub API token needed) and checks that `packageDescription(pkg)$RemoteSha`
+> equals the pinned commit. In an env built from scratch this way, `make features BATCHES=0082`
+> reproduces the workstation's features for that batch exactly.
 
 ## Data
 
