@@ -49,7 +49,7 @@ per-genotype plots do.
 It is also 3x faster, but it converges to a worse optimum (KL 1.3760e7): 67% of flies in the same
 cluster, and 6 genotypes switch between A and B. So it is not a fix by itself.
 
-## Recommendation
+## Recommendation (not applied)
 
 1. Best of n random restarts: fit with seeds 0..9 on the sorted fly order and keep the lowest KL loss.
    About half of the starts reach the best basin, so 10 starts miss it with probability ~0.1%.
@@ -60,3 +60,25 @@ For the figures, the current output (sorted order, seed 0) is already in the bes
 0.006% of the best run). The recommended fix would leave Fig. 2d unchanged (component r >= 0.9998)
 and change at most ~2% of the per-fly clusters. The output of the previous `meta.csv` order was in
 a worse local optimum; that was the cause of the difference seen earlier.
+
+## Decision (2026-12-20): train on the flies and order of the paper
+
+The owner chose to reproduce the published result rather than add restarts. The training set
+of the paper was recovered from the published per-fly table
+(`_revision_pdfKO/ToSleepVector_aggregated_5c_all_pdf.csv`): its first 3923 rows, in the order of
+the original metadata; the 71 pdf KO rows appended after them were not part of the training.
+Candidates, scored against the published per-fly clusters:
+
+| training set and order | flies | same cluster as published | A/B split |
+|---|---|---|---|
+| paper's 3923 flies, published order (now `data/meta_train.csv`) | 3923 | 99.5% (ARI 0.987) | identical (genotype means over the publication flies) |
+| published table incl. the 71 pdf KO flies | 3994 | 93.0% | 6 genotypes moved |
+| published order restricted to the 4040 sleep-feature flies | 3788 | 96.8% | VAC14, VhaM8.9 moved |
+| 4040 flies: published order, then the others | 4040 | 89.8% | VAC14, VhaM8.9 moved |
+| 4040 flies sorted (previous `meta.csv`) | 4040 | 91.1% | VAC14, VhaM8.9 moved |
+| 4040 flies in the original metadata order | 4040 | 71.5% | 8 genotypes moved |
+
+The remaining 0.5% is not an order effect: our per-fly vectors differ slightly from the paper's
+(even the components implied by the published table give 99.0% on our vectors). The 206 training
+flies outside the sleep-feature set were restored in `ethoscope_results_pub` (see
+`cleanup/runs/2026-12-19_restore_nmf_training_flies/`) and their vectors are shipped.

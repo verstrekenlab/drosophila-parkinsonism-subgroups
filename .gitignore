@@ -41,6 +41,7 @@ Untitled.ipynb
 /data/cache/
 Figure2_and_related_suppl/extract-sleep-features/output/*
 !Figure2_and_related_suppl/extract-sleep-features/output/2026_kaempf_metadata_pub.csv
+!Figure2_and_related_suppl/extract-sleep-features/output/2026_kaempf_metadata_pub_v2.csv
 Figure2_and_related_suppl/nmf_analysis/data/transformed/*
 !Figure2_and_related_suppl/nmf_analysis/data/transformed/.gitkeep
 Figure2_and_related_suppl/nmf_analysis/models/
@@ -59,4 +60,5 @@ Figure2_and_related_suppl/clustering/pdfKO/output/
 !Figure2_and_related_suppl/sleep-trace-plot/metadata/metadata_Rab39_ipla_1.csv
 !Figure2_and_related_suppl/clustering/pdfKO/*.csv
 !Figure2_and_related_suppl/nmf_analysis/data/meta.csv
+!Figure2_and_related_suppl/nmf_analysis/data/meta_train.csv
 !Figure3/bayesian-modelling-interactions/processed/*.csv

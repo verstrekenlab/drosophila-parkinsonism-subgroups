@@ -122,6 +122,7 @@ traces-data:
 NMF_JOBS ?= 16
 nmf:
 	cd $(NMF) && PYTHONPATH=src $(RUN) $(ENV_NMF) python scripts/make_meta.py
+	cd $(NMF) && PYTHONPATH=src $(RUN) $(ENV_NMF) python scripts/make_meta_train.py
 	cd $(NMF) && PYTHONPATH=src $(RUN) $(ENV_NMF) parallel --jobs $(NMF_JOBS) --bar --header : --colsep ',' \
 	  python scripts/generate_vector.py --experiment_id={experiment_id} --machine_name={machine_name} \
 	  --region_id={region_id} --reference_hour={reference_hour} --date={date} :::: data/meta.csv \

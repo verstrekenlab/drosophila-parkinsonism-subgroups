@@ -68,7 +68,13 @@ def load_vectors(behavior: str, df_meta: pd.DataFrame):
 
 def train_model(behavior: str, smoothing_sigma: int, nb_components: int):
     # 1 - Load data
-    df_meta = pd.read_csv(s.DATA_DIR / "meta.csv")
+    # the flies (and their order) of the training set; the fit depends on the order, see
+    # ORDER_SENSITIVITY.md. data/meta_train.csv holds the training set of the paper.
+    train_file = s.DATA_DIR / "meta_train.csv"
+    if not train_file.exists():
+        train_file = s.DATA_DIR / "meta.csv"
+    logging.info("Training on the flies of %s", train_file)
+    df_meta = pd.read_csv(train_file)
     df_vec, df_vec_meta = load_vectors(behavior, df_meta)
     df_vec = pd.concat(df_vec, axis=1)
     df_vec.index = pd.TimedeltaIndex(df_vec.index)
