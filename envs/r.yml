@@ -19,6 +19,7 @@ dependencies:
   - r-readr
   - r-stringr
   - r-rsqlite
+  - r-jpeg   # cleanup/cleanup.R (snapshots)
   - r-magrittr
   - r-memoise
   - r-zoo

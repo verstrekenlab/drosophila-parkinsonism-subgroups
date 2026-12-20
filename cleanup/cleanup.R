@@ -1,26 +1,34 @@
 # Make a publication copy of the ethoscope database that only contains the
 # flies used in the paper.
 #
-# 1) build_pub_metadata(): starting from the original metadata, keep only the flies
-#    that are used in the paper, i.e. discard
-#      - flies whose status is not OK (dead, DEAD, empty, no_data) or with incomplete metadata
-#      - flies whose ethoscope database could not be found
-#      - park KO flies (genotypes in EXCLUDED_GENOTYPES)
-#      - any other fly that is not in the sleep features (2026_kaempf_sleep_features.csv)
-#    and write it to OUTPUT_METADATA (the original metadata is not modified).
-# 2) clean_pub_database(): in ROOT_PUB (a copy of ROOT), remove every other fly:
+# 1) build_pub_metadata(): starting from the original metadata, keep the flies used in the paper:
+#      a) the flies of the sleep features (2026_kaempf_sleep_features.csv), i.e. discard
+#         - flies whose status is not OK (dead, DEAD, empty, no_data) or with incomplete metadata
+#         - flies whose ethoscope database could not be found
+#         - park KO flies (genotypes in EXCLUDED_GENOTYPES)
+#         - any other fly that is not in the sleep features
+#      b) plus the flies the NMF model of the paper was trained on
+#         (nmf_analysis/data/meta_train.csv; this includes 92 ;;park[KO] flies and some flies
+#         without sleep features)
+#    and write it to OUTPUT_METADATA, with a column `kept_for` (the original metadata is not
+#    modified; the first version, 2026_kaempf_metadata_pub.csv, had only the flies of a).
+# 2) restore_recordings(): the first cleanup removed the data of some flies of b) from ROOT_PUB.
+#    Every .db (and its .txt) of ROOT_PUB that should hold a kept fly but does not (file removed,
+#    or ROI table dropped) is copied again from ROOT and compared with `cmp`.
+# 3) clean_pub_database(): in ROOT_PUB (a copy of ROOT), remove every other fly:
 #      - its ROI_<region_id> table is dropped
 #      - its ROI_<region_id> column in CSV_DAM_ACTIVITY is set to NULL
 #        (and emptied in the .txt DAM file next to the .db, a dump of that table)
 #      - its ROI is painted black in every snapshot (IMG_SNAPSHOTS)
 #    Recordings with none of the flies used in the paper are removed from ROOT_PUB.
+#    The databases touched are then checked (verify_db()).
 #
 # The original database (ROOT) is only read, never modified.
 # The script is idempotent: databases that are already clean are skipped,
 # so it can be rerun safely (e.g. after an interruption).
 #
 # Usage (from this folder):
-#   Rscript cleanup.R            # dry run: writes the metadata and the plan, modifies nothing
+#   Rscript cleanup.R            # dry run: writes the metadata and the plans, modifies nothing
 #   Rscript cleanup.R --apply    # really modify ROOT_PUB
 
 library(data.table)
@@ -31,37 +39,76 @@ ROOT_PUB <- "/media/vibflysleep/Elements/Natalie_data/ethoscope_results_pub"
 EXTRACT_FOLDER <- "../Figure2_and_related_suppl/extract-sleep-features"
 METADATA_FILE <- file.path(EXTRACT_FOLDER, "metadata", "metadata_combined_KO_with_ID0082-86.csv")
 FEATURES_FILE <- file.path(EXTRACT_FOLDER, "output", "2026_kaempf_sleep_features.csv")
-OUTPUT_METADATA <- file.path(EXTRACT_FOLDER, "output", "2026_kaempf_metadata_pub.csv")
+NMF_TRAIN_FILE <- "../Figure2_and_related_suppl/nmf_analysis/data/meta_train.csv"
+OUTPUT_METADATA <- file.path(EXTRACT_FOLDER, "output", "2026_kaempf_metadata_pub_v2.csv")
 PLAN_FILE <- "cleanup_plan.csv"
+RESTORE_FILE <- "restore_plan.csv"
+VERIFY_FILE <- "verify.csv"
 
-# park KO flies, not part of the paper (Park1_21 is kept)
+# park KO flies, not part of the paper (Park1_21 is kept), unless the NMF model was trained on them
 EXCLUDED_GENOTYPES <- c("Park KO", ";;park[KO]")
 
 N_ROIS <- 20
+
+
+fly_key <- function(ID, machine_name, region_id) sprintf("%s/%s/%02d", ID, machine_name, as.integer(region_id))
+
+
+#' Find the .db of a fly that scopr cannot link (e.g. ID0067 ETHOSCOPE_PV_13, whose recording
+#' started the day before the date of the metadata): the database of that machine in the
+#' ID folder, preferring one whose folder starts with the date
+find_db <- function(root, ID, machine_name, date) {
+  dbs <- Sys.glob(file.path(root, ID, "*", machine_name, "*", "*.db"))
+  same_date <- dbs[startsWith(basename(dirname(dbs)), paste0(date, "_"))]
+  if (length(same_date) == 1) return(same_date)
+  if (length(dbs) == 1) return(dbs)
+  NA_character_
+}
+
+
+#' scopr-style id of a fly: <datetime>_<first 6 characters of the machine id>|<region>
+fly_id <- function(db, region_id) {
+  name <- sub("\\.db$", "", basename(db))
+  sprintf("%s|%02d", substr(name, 1, 26), as.integer(region_id))
+}
 
 
 #' Metadata of the flies used in the paper
 #'
 #' @param metadata_file original metadata (one row per fly)
 #' @param features_file sleep features produced by extract-sleep-features/main.R
+#' @param nmf_train_file flies of the NMF training set (columns ID, machine_name, region_id)
 #' @param root ethoscope database (ROOT/ID*/...) used to find the .db of each fly
-#' @param excluded_genotypes genotypes to discard
-#' @return the rows of the original metadata of the flies kept, with their `id`
-#'   and the path of their .db file relative to `root`
-build_pub_metadata <- function(metadata_file, features_file, root = ROOT,
+#' @param excluded_genotypes genotypes to discard (unless in the NMF training set)
+#' @return the rows of the original metadata of the flies kept, with their `id`,
+#'   the path of their .db file relative to `root` and why they are kept (`kept_for`)
+build_pub_metadata <- function(metadata_file, features_file, nmf_train_file, root = ROOT,
                                excluded_genotypes = EXCLUDED_GENOTYPES) {
   metadata <- data.table::fread(metadata_file)
   metadata$date <- as.character(metadata$date)
   metadata[, metadata_row := .I]
+  metadata[, key := fly_key(ID, machine_name, region_id)]
   n_total <- nrow(metadata)
+
+  train <- data.table::fread(nmf_train_file)
+  train_keys <- fly_key(train$ID, train$machine_name, train$region_id)
+  missing_train <- setdiff(train_keys, metadata$key)
+  if (length(missing_train) > 0) {
+    stop(sprintf("%d NMF training flies are not in %s, e.g. %s", length(missing_train),
+                 metadata_file, paste(head(missing_train), collapse = ", ")))
+  }
+  metadata[, nmf_training := key %in% train_keys]
 
   # 1) dead or excluded (same curation as extract-sleep-features/library.R)
   metadata <- metadata[complete.cases(metadata) & status == "OK", ]
   n_status <- n_total - nrow(metadata)
+  if (sum(metadata$nmf_training) != length(train_keys)) {
+    stop("some NMF training flies are not OK or have incomplete metadata")
+  }
 
   # 3) park KO
-  n_genotype <- nrow(metadata[genotype %in% excluded_genotypes, ])
-  metadata <- metadata[!genotype %in% excluded_genotypes, ]
+  n_genotype <- nrow(metadata[genotype %in% excluded_genotypes & !nmf_training, ])
+  metadata <- metadata[!genotype %in% excluded_genotypes | nmf_training, ]
 
   # 2) not found in the ethoscope database
   linked <- data.table::rbindlist(lapply(split(metadata, by = "ID"), function(batch) {
@@ -74,28 +121,42 @@ build_pub_metadata <- function(metadata_file, features_file, root = ROOT,
       metadata_row, id = as.character(id), path = vapply(file_info, function(x) x$path, character(1))
     )]
   }))
+  # NMF training flies that scopr cannot link
+  unlinked <- metadata[nmf_training & !metadata_row %in% linked$metadata_row, ]
+  if (nrow(unlinked) > 0) {
+    unlinked[, path := mapply(find_db, root, ID, machine_name, date)]
+    if (anyNA(unlinked$path)) stop("no database for NMF training flies: ", paste(unlinked[is.na(path)]$key, collapse = ", "))
+    unlinked[, id := fly_id(path, region_id)]
+    message(sprintf("%d NMF training flies linked to their database by machine name (%s)",
+                    nrow(unlinked), paste(unique(dirname(sub(paste0(normalizePath(root), "/"), "", normalizePath(unlinked$path)))), collapse = ", ")))
+    linked <- rbind(linked, unlinked[, .(metadata_row, id, path)])
+  }
   n_not_found <- nrow(metadata) - nrow(linked)
   metadata <- merge(metadata, linked, by = "metadata_row")
 
-  # 4) anything else not in the sleep features
+  # 4) anything else not in the sleep features (unless in the NMF training set)
   features <- data.table::fread(features_file, select = c("id", "genotype"))
   features_ids <- features[!genotype %in% excluded_genotypes, ]$id
-  n_no_features <- nrow(metadata[!id %in% features_ids, ])
-  metadata <- metadata[id %in% features_ids, ]
+  metadata[, features := id %in% features_ids]
+  n_no_features <- nrow(metadata[!features & !nmf_training, ])
+  metadata <- metadata[features | nmf_training, ]
   missing_features <- setdiff(features_ids, metadata$id)
   if (length(missing_features) > 0) {
     warning(sprintf("%d flies in %s are not in the new metadata: %s",
                     length(missing_features), features_file,
                     paste(head(missing_features), collapse = ", ")))
   }
+  metadata[, kept_for := ifelse(features & nmf_training, "features, NMF training",
+                                ifelse(features, "features", "NMF training"))]
 
   message(sprintf(paste(
     "%d flies in the original metadata: %d dead or excluded, %d park KO,",
-    "%d not found in the database, %d not in the sleep features -> %d flies kept"),
-    n_total, n_status, n_genotype, n_not_found, n_no_features, nrow(metadata)))
+    "%d not found in the database, %d not in the sleep features -> %d flies kept (%s)"),
+    n_total, n_status, n_genotype, n_not_found, n_no_features, nrow(metadata),
+    paste(sprintf("%d %s", table(metadata$kept_for), names(table(metadata$kept_for))), collapse = ", ")))
 
   metadata[, file := sub(paste0("^", normalizePath(root), "/?"), "", normalizePath(path))]
-  metadata[, c("metadata_row", "path") := NULL]
+  metadata[, c("metadata_row", "path", "key", "features", "nmf_training") := NULL]
   data.table::setorder(metadata, ID, machine_name, date, region_id)
   metadata[]
 }
@@ -113,11 +174,12 @@ list_dbfiles <- function(root) {
 #' A fly is identified by the name of its .db file (the same recording can be
 #' stored, as identical copies, in more than one ID folder: all copies are
 #' treated the same way) and its region_id.
+#' @param extra_files .db files that are not in `root` yet but will be (restored), for a dry run
 #' @return one row per .db file with the ROIs to keep and to delete, and the action:
 #'   "clean" (delete some ROIs), "remove" (no fly kept: remove the recording) or "none"
-make_cleanup_plan <- function(pub_metadata, root = ROOT_PUB) {
+make_cleanup_plan <- function(pub_metadata, root = ROOT_PUB, extra_files = character(0)) {
   kept <- pub_metadata[, .(keep = list(sort(unique(region_id)))), by = .(experiment_id = basename(file))]
-  plan <- data.table::data.table(file = list_dbfiles(root))
+  plan <- data.table::data.table(file = unique(c(list_dbfiles(root), extra_files)))
   plan[, experiment_id := basename(file)]
   plan <- merge(plan, kept, by = "experiment_id", all.x = TRUE)
   plan[, keep := lapply(keep, function(x) if (is.null(x) || all(is.na(x))) integer(0) else as.integer(x))]
@@ -279,10 +341,99 @@ remove_recording <- function(file, root = ROOT_PUB) {
 }
 
 
+#' ROI tables of a .db (integer region ids); NULL if the file does not exist
+roi_tables <- function(file) {
+  if (!file.exists(file)) return(NULL)
+  con <- DBI::dbConnect(RSQLite::SQLite(), file, flags = RSQLite::SQLITE_RO)
+  on.exit(DBI::dbDisconnect(con))
+  as.integer(sub("^ROI_", "", grep("^ROI_[0-9]+$", DBI::dbListTables(con), value = TRUE)))
+}
+
+
+#' Recordings of ROOT_PUB to copy again from ROOT: every copy (in ROOT) of a .db holding a kept fly
+#' whose ROOT_PUB counterpart is missing or lacks the ROI table of a kept fly
+make_restore_plan <- function(pub_metadata, root = ROOT, root_pub = ROOT_PUB) {
+  kept <- pub_metadata[, .(keep = list(sort(unique(as.integer(region_id))))), by = .(name = basename(file))]
+  originals <- data.table::data.table(original = list_dbfiles(root))
+  originals[, name := basename(original)]
+  originals <- merge(originals, kept, by = "name")
+  originals[, pub := file.path(root_pub, sub(paste0("^", normalizePath(root), "/?"), "", normalizePath(original)))]
+  originals[, missing := mapply(function(pub, keep) {
+    tables <- roi_tables(pub)
+    paste(setdiff(keep, tables), collapse = " ")
+  }, pub, keep)]
+  plan <- originals[missing != "", ]
+  plan[, not_in_original := mapply(function(original, missing) {
+    paste(setdiff(as.integer(strsplit(missing, " ")[[1]]), roi_tables(original)), collapse = " ")
+  }, original, missing)]
+  if (any(plan$not_in_original != "")) {
+    warning("some kept flies have no ROI table in the original database either: ",
+            paste(plan[not_in_original != "", paste(name, not_in_original)], collapse = "; "))
+  }
+  plan[, reason := ifelse(file.exists(pub), "ROI tables dropped", "recording removed")]
+  plan[, size_gb := file.size(original) / 1e9]
+  plan[, .(original, pub, reason, missing_rois = missing, not_in_original, size_gb)]
+}
+
+
+#' Copy the recordings of the restore plan (.db and .txt) from ROOT to ROOT_PUB, checked with cmp
+restore_recordings <- function(restore, root = ROOT, root_pub = ROOT_PUB) {
+  for (i in seq_len(nrow(restore))) {
+    original <- restore$original[i]
+    pub <- restore$pub[i]
+    stopifnot(startsWith(normalizePath(original), normalizePath(root)),
+              startsWith(pub, root_pub))
+    dir.create(dirname(pub), recursive = TRUE, showWarnings = FALSE)
+    for (ext in c(".db", ".txt")) {
+      from <- sub("\\.db$", ext, original)
+      to <- sub("\\.db$", ext, pub)
+      if (!file.exists(from)) next
+      stopifnot(file.copy(from, to, overwrite = TRUE, copy.date = TRUE))
+      if (system2("cmp", c("-s", shQuote(from), shQuote(to))) != 0) stop("copy differs from the original: ", to)
+    }
+    message(sprintf("[%d/%d] restored (cmp ok) %s", i, nrow(restore), pub))
+  }
+}
+
+
+#' Check a cleaned .db (and its .txt): tables of the kept ROIs present, of the deleted ROIs absent,
+#' DAM columns of the deleted ROIs NULL (empty in the .txt), PRAGMA quick_check ok
+verify_db <- function(file, keep, delete) {
+  con <- DBI::dbConnect(RSQLite::SQLite(), file, flags = RSQLite::SQLITE_RO)
+  on.exit(DBI::dbDisconnect(con))
+  tables <- DBI::dbListTables(con)
+  rois <- as.integer(sub("^ROI_", "", grep("^ROI_[0-9]+$", tables, value = TRUE)))
+  dam_not_null <- 0
+  if ("CSV_DAM_ACTIVITY" %in% tables) {
+    cols <- intersect(sprintf("ROI_%d", delete), DBI::dbListFields(con, "CSV_DAM_ACTIVITY"))
+    if (length(cols) > 0) {
+      dam_not_null <- DBI::dbGetQuery(con, sprintf("SELECT count(*) AS n FROM CSV_DAM_ACTIVITY WHERE %s",
+                                                   paste(sprintf("%s IS NOT NULL", cols), collapse = " OR ")))$n
+    }
+  }
+  txt <- sub("\\.db$", ".txt", file)
+  txt_not_empty <- NA
+  if (file.exists(txt)) {
+    dam <- data.table::fread(txt, sep = "\t", header = FALSE, colClasses = "character")
+    txt_not_empty <- if (ncol(dam) == 10 + N_ROIS && length(delete) > 0) sum(as.matrix(dam[, 10 + delete, with = FALSE]) != "") else 0
+  }
+  check <- DBI::dbGetQuery(con, "PRAGMA quick_check")[[1]][1]
+  data.table::data.table(
+    file = file, kept_missing = paste(setdiff(keep, rois), collapse = " "),
+    deleted_present = paste(intersect(delete, rois), collapse = " "),
+    dam_not_null = dam_not_null, txt_not_empty = txt_not_empty, quick_check = check,
+    ok = all(keep %in% rois) && !any(delete %in% rois) && dam_not_null == 0 &&
+      (is.na(txt_not_empty) || txt_not_empty == 0) && check == "ok"
+  )
+}
+
+
 #' Apply the plan to the publication copy
+#' @return the files modified
 clean_pub_database <- function(plan, root = ROOT_PUB, original_root = ROOT) {
   stopifnot(normalizePath(root) != normalizePath(original_root))
   todo <- plan[action != "none", ]
+  modified_files <- character(0)
   for (i in seq_len(nrow(todo))) {
     file <- todo$file[i]
     stopifnot(startsWith(normalizePath(file), normalizePath(root)))
@@ -293,21 +444,32 @@ clean_pub_database <- function(plan, root = ROOT_PUB, original_root = ROOT) {
       modified <- delete_other_flies(file, todo$delete[[i]])
       clean_dam_txt(sub("\\.db$", ".txt", file), todo$delete[[i]])
       message(sprintf("[%d/%d] %s %s", i, nrow(todo), if (modified) "cleaned" else "already clean", file))
+      if (modified) modified_files <- c(modified_files, file)
     }
   }
+  invisible(modified_files)
 }
 
 
 main <- function(apply = FALSE) {
-  pub_metadata <- build_pub_metadata(METADATA_FILE, FEATURES_FILE, root = ROOT)
+  pub_metadata <- build_pub_metadata(METADATA_FILE, FEATURES_FILE, NMF_TRAIN_FILE, root = ROOT)
   data.table::fwrite(pub_metadata, OUTPUT_METADATA)
   message("Metadata of the flies kept written to ", OUTPUT_METADATA)
 
-  plan <- make_cleanup_plan(pub_metadata, root = ROOT_PUB)
+  restore <- make_restore_plan(pub_metadata, root = ROOT, root_pub = ROOT_PUB)
+  data.table::fwrite(restore, RESTORE_FILE)
+  message(sprintf("%d db files to restore from %s (%.1f GB; %s). Restore plan written to %s",
+                  nrow(restore), ROOT, sum(restore$size_gb),
+                  paste(restore[, sprintf("%d %s", .N, reason), by = reason]$V1, collapse = ", "), RESTORE_FILE))
+  for (i in seq_len(nrow(restore))) {
+    message(sprintf("  restore %s (missing ROIs: %s)", restore$pub[i], restore$missing_rois[i]))
+  }
+
+  plan <- make_cleanup_plan(pub_metadata, root = ROOT_PUB, extra_files = restore[!file.exists(pub)]$pub)
   write_plan(plan, PLAN_FILE)
   counts <- plan[, .N, by = action]
   message(sprintf(
-    "%s: %d db files, %s. %d ROIs to delete. Plan written to %s",
+    "%s: %d db files (after restoring), %s. %d ROIs to delete. Plan written to %s",
     ROOT_PUB, nrow(plan), paste(sprintf("%d %s", counts$N, counts$action), collapse = ", "),
     sum(lengths(plan[action == "clean", ]$delete)), PLAN_FILE
   ))
@@ -322,9 +484,20 @@ main <- function(apply = FALSE) {
   }
 
   if (apply) {
-    clean_pub_database(plan, root = ROOT_PUB, original_root = ROOT)
+    restore_recordings(restore, root = ROOT, root_pub = ROOT_PUB)
+    plan <- make_cleanup_plan(pub_metadata, root = ROOT_PUB)
+    write_plan(plan, PLAN_FILE)
+    modified <- clean_pub_database(plan, root = ROOT_PUB, original_root = ROOT)
+    touched <- unique(c(restore$pub, modified))
+    verify <- data.table::rbindlist(lapply(touched, function(f) {
+      i <- match(f, plan$file)
+      verify_db(f, plan$keep[[i]], plan$delete[[i]])
+    }))
+    data.table::fwrite(verify, VERIFY_FILE)
+    message(sprintf("Verified %d touched db files: %d ok, %d not ok (see %s)",
+                    nrow(verify), sum(verify$ok), sum(!verify$ok), VERIFY_FILE))
   } else {
-    message("Dry run: nothing was modified. Run `Rscript cleanup.R --apply` to clean ", ROOT_PUB)
+    message("Dry run: nothing was modified. Run `Rscript cleanup.R --apply` to restore and clean ", ROOT_PUB)
   }
   invisible(plan)
 }
