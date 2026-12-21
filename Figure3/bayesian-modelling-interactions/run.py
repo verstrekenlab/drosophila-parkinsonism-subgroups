@@ -60,7 +60,7 @@ def main():
         means=data.groupby("Genotype").agg({metric: "mean"}).reset_index()
         single_mutants=means.loc[~(means["Genotype"]==gi_genotype)]
         expected_dm=np.prod(single_mutants[metric].values)
-        out_folder=f"models/{RUN}_models/"
+    out_folder=f"models/{RUN}_models/"
     os.makedirs(out_folder, exist_ok=True)
 
 
