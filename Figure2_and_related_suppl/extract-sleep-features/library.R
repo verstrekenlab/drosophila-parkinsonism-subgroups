@@ -382,7 +382,7 @@ movement_detector_enclosed <- function(func, feature, statistic, score, preproc_
 
     key <- data.table::key(d)
     d_small <- d[, .(
-      statistic = func(.SD)
+      statistic = func(feature)
     ), by = "t_round"]
     data.table::setkeyv(d_small, key)
 
