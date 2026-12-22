@@ -62,7 +62,7 @@ All outputs go to `figures/<Figure>/`. Panel letters follow the published articl
 | Fig. 2e – heatmap and hierarchical clustering | `make fig2` | `clustering/hierarchical_clustering_and_PCA.R` | `clustering/scale_sleep5.csv`, `clustering/summary_results_PDcollection_stats.csv` | `Figure2/Fig2e_heatmap_hierarchical_clustering.pdf`, `combined_*.xlsx` |
 | Suppl. Fig. 8a-c – PCA, scree plot, cos2 | `make fig2` | same | same | `Figure2/SuppFig8*.pdf` |
 | Suppl. Fig. 10b – clustering with pdf KO | `make fig2` | `clustering/pdfKO/scaling_pdfKO_with_PD_mutants.R`, `clustering_pdfKO.R` | `clustering/pdfKO/*.csv` | `SuppFig10/SuppFig10b_heatmap_clustering_with_pdfKO.pdf`, `*.xlsx` |
-| Fig. 3 – genetic-interaction strength (Bayesian model) | `make fig3` | `Figure3/bayesian-modelling-interactions/make_figures.py` | `processed/2025-09-17_output.csv` (tier 2: `run.py` + `summarise_models.py` from `data/raw/erg/`) | `Figure3/2025-09-17_interaction_strength.{png,svg}`, `2025-09-17_correlation.png`; `processed/2025-09-17_genetic_interactions_dist_95hdi.csv` |
+| Fig. 3f – genetic-interaction (GI) strength and Bayesian model | `make fig3` | `Figure3/bayesian-modelling-interactions/make_figures.py` | `processed/2025-09-17_output.csv` (tier 2: `run.py` + `summarise_models.py` from `data/raw/erg/`) | Fig. 3f: `Figure3/Fig3f_2025-09-17_gi_strength_clustermap.{png,svg}` (signed GI strength = mean observed - expected normalised depolarisation; Euclidean distance, WPGMA linkage; its two clusters are the GI1/GI2 groups of Fig. 3g), `processed/2025-09-17_gi_strength_matrix.csv`, `processed/2025-09-17_gi_clusters.csv`; also `Figure3/2025-09-17_interaction_strength.{png,svg}` (distance of the 95% HDI of the model interaction term from 0), `2025-09-17_correlation.png`, `processed/2025-09-17_genetic_interactions_dist_95hdi.csv` |
 | Fig. 3g – Jaccard similarity and permutation test | `make fig3` | `Figure3/jaccard/Jaccard.R`, `make_gi_sleep_database.R`, `shuffle_gi.R` | groups written in the scripts | `Figure3/Fig3g_jaccard*.txt` |
 | Fig. 4 – Fisher's exact test (Q10 vs R55 rescue per subgroup) | `make fig4` | `Figure4/Fishers exact test for Q10 R55.R` | counts written in the script | `Figure4/Fisher_test_Q10_R55.txt` |
 | Suppl. Fig. 11a-c – PD-gene expression in brain and body atlases | `make scrna` (tier 2 only) | `Parkinsonism_gene_expression_flybrain_body/FigureS6.ipynb` | `data/raw/scrna/*.h5ad` (not shipped) | `FigureS11/*.pdf`, `*.png`, executed notebook |
@@ -76,8 +76,9 @@ which the original script did not fix). Fig. 4: p = 0.00082. Suppl. Fig. 8: PC1 
 These panels have no code here (they were made with other tools, e.g. GraphPad Prism or
 Excel, or the code was not kept); they are listed so that nobody looks for them:
 
-* Fig. 1, Fig. 2a (scheme), Fig. 3a-e (scheme, ERG statistics and traces), Fig. 3f
-  (dendrogram of the GI strengths), Fig. 4a-d (imaging), Suppl. Figs. 1-3, 12, 13.
+* Fig. 1, Fig. 2a (scheme), Fig. 3a-e (scheme, ERG statistics and traces), Fig. 4a-d
+  (imaging), Suppl. Figs. 1-3, 12, 13. The Fig. 3f annotations (GI 1/GI 2 labels, cut line,
+  behaviour-group colour boxes) are not drawn by the code.
 * Suppl. Fig. 4a-d and 4g-k (per-genotype box plots and statistics), 4e-f (elbow and
   Calinski-Harabasz curves), Suppl. Figs. 5-7 (correlations), Suppl. Fig. 9 (leave-one-feature-out
   robustness), Suppl. Fig. 10a (= Fig. 2e).
